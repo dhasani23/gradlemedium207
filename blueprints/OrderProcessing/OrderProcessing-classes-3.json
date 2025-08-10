@@ -1,0 +1,519 @@
+[
+    {
+        "name": "ShippingRequest",
+        "package": "com.gradlemedium207.orderprocessing.dto",
+        "type": "dto",
+        "description": "Request DTO for shipping operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "ID of the order for shipping"
+            },
+            {
+                "name": "shippingAddress",
+                "type": "String",
+                "description": "Shipping address"
+            },
+            {
+                "name": "shippingMethod",
+                "type": "String",
+                "description": "Shipping method"
+            },
+            {
+                "name": "expedited",
+                "type": "boolean",
+                "description": "Whether shipping is expedited"
+            },
+            {
+                "name": "weight",
+                "type": "Double",
+                "description": "Total weight of the package"
+            },
+            {
+                "name": "dimensions",
+                "type": "String",
+                "description": "Package dimensions"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validate",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates the shipping request"
+            }
+        ]
+    },
+    {
+        "name": "OrderAnalyticsDto",
+        "package": "com.gradlemedium207.orderprocessing.dto",
+        "type": "dto",
+        "description": "DTO for order analytics and reporting data",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "totalOrders",
+                "type": "Long",
+                "description": "Total number of orders"
+            },
+            {
+                "name": "totalRevenue",
+                "type": "BigDecimal",
+                "description": "Total revenue"
+            },
+            {
+                "name": "averageOrderValue",
+                "type": "BigDecimal",
+                "description": "Average order value"
+            },
+            {
+                "name": "completedOrders",
+                "type": "Long",
+                "description": "Number of completed orders"
+            },
+            {
+                "name": "cancelledOrders",
+                "type": "Long",
+                "description": "Number of cancelled orders"
+            },
+            {
+                "name": "pendingOrders",
+                "type": "Long",
+                "description": "Number of pending orders"
+            },
+            {
+                "name": "startDate",
+                "type": "LocalDate",
+                "description": "Start date of the analytics period"
+            },
+            {
+                "name": "endDate",
+                "type": "LocalDate",
+                "description": "End date of the analytics period"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateCompletionRate",
+                "returnType": "Double",
+                "parameters": [],
+                "description": "Calculates order completion rate"
+            },
+            {
+                "name": "calculateCancellationRate",
+                "returnType": "Double",
+                "parameters": [],
+                "description": "Calculates order cancellation rate"
+            }
+        ]
+    },
+    {
+        "name": "OrderStateChangeEvent",
+        "package": "com.gradlemedium207.orderprocessing.event",
+        "type": "event",
+        "description": "Event object for order state change notifications",
+        "dependencies": ["com.gradlemedium207.orderprocessing.enums.OrderStatus"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "ID of the order that changed state"
+            },
+            {
+                "name": "previousStatus",
+                "type": "OrderStatus",
+                "description": "Previous status of the order"
+            },
+            {
+                "name": "newStatus",
+                "type": "OrderStatus",
+                "description": "New status of the order"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Timestamp when state change occurred"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "ID of the user who owns the order"
+            },
+            {
+                "name": "reason",
+                "type": "String",
+                "description": "Reason for state change"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getEventType",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the type of event"
+            }
+        ]
+    },
+    {
+        "name": "OrderCreatedEvent",
+        "package": "com.gradlemedium207.orderprocessing.event",
+        "type": "event",
+        "description": "Event object for order creation notifications",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.Order"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "ID of the created order"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "ID of the user who created the order"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total amount of the order"
+            },
+            {
+                "name": "orderType",
+                "type": "OrderType",
+                "description": "Type of the created order"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Timestamp when order was created"
+            },
+            {
+                "name": "itemCount",
+                "type": "Integer",
+                "description": "Number of items in the order"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getEventType",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the type of event"
+            }
+        ]
+    },
+    {
+        "name": "OrderCancelledEvent",
+        "package": "com.gradlemedium207.orderprocessing.event",
+        "type": "event",
+        "description": "Event object for order cancellation notifications",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.Order"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "ID of the cancelled order"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "ID of the user who owns the order"
+            },
+            {
+                "name": "cancellationReason",
+                "type": "String",
+                "description": "Reason for order cancellation"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Timestamp when order was cancelled"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total amount of the cancelled order"
+            },
+            {
+                "name": "refundRequired",
+                "type": "boolean",
+                "description": "Whether refund is required for the cancelled order"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getEventType",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the type of event"
+            }
+        ]
+    },
+    {
+        "name": "InventoryReservedEvent",
+        "package": "com.gradlemedium207.orderprocessing.event",
+        "type": "event",
+        "description": "Event object for inventory reservation notifications",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.Order"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "ID of the order for which inventory was reserved"
+            },
+            {
+                "name": "reservationId",
+                "type": "String",
+                "description": "Unique identifier for the inventory reservation"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Timestamp when inventory was reserved"
+            },
+            {
+                "name": "productIds",
+                "type": "List<Long>",
+                "description": "List of product IDs for which inventory was reserved"
+            },
+            {
+                "name": "expirationTime",
+                "type": "LocalDateTime",
+                "description": "When the inventory reservation expires"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getEventType",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the type of event"
+            },
+            {
+                "name": "isExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the reservation has expired"
+            }
+        ]
+    },
+    {
+        "name": "OrderEventListener",
+        "package": "com.gradlemedium207.orderprocessing.listener",
+        "type": "listener",
+        "description": "Event listener for handling order-related events",
+        "dependencies": ["com.gradlemedium207.orderprocessing.event.OrderCreatedEvent", "com.gradlemedium207.orderprocessing.event.OrderCancelledEvent", "com.gradlemedium207.orderprocessing.service.NotificationService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "notificationService",
+                "type": "NotificationService",
+                "description": "Service for sending notifications"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for event handling"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleOrderCreated",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "OrderCreatedEvent"
+                    }
+                ],
+                "description": "Handles order creation events"
+            },
+            {
+                "name": "handleOrderCancelled",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "OrderCancelledEvent"
+                    }
+                ],
+                "description": "Handles order cancellation events"
+            },
+            {
+                "name": "handleOrderStateChange",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "OrderStateChangeEvent"
+                    }
+                ],
+                "description": "Handles order state change events"
+            }
+        ]
+    },
+    {
+        "name": "InventoryEventListener",
+        "package": "com.gradlemedium207.orderprocessing.listener",
+        "type": "listener",
+        "description": "Event listener for handling inventory-related events",
+        "dependencies": ["com.gradlemedium207.orderprocessing.event.InventoryReservedEvent", "com.gradlemedium207.orderprocessing.service.OrderService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderService",
+                "type": "OrderService",
+                "description": "Service for order operations"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for event handling"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleInventoryReserved",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "InventoryReservedEvent"
+                    }
+                ],
+                "description": "Handles inventory reservation events"
+            },
+            {
+                "name": "handleInventoryReleased",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Handles inventory release events"
+            },
+            {
+                "name": "handleInventoryExpired",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "reservationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Handles expired inventory reservations"
+            }
+        ]
+    },
+    {
+        "name": "OrderStateMachineConfig",
+        "package": "com.gradlemedium207.orderprocessing.config",
+        "type": "configuration",
+        "description": "Configuration class for order state machine setup",
+        "dependencies": ["com.gradlemedium207.orderprocessing.enums.OrderStatus", "org.springframework.statemachine.config.StateMachineConfigurerAdapter"],
+        "implements": [],
+        "extends": "org.springframework.statemachine.config.StateMachineConfigurerAdapter<OrderStatus, String>",
+        "fields": [],
+        "methods": [
+            {
+                "name": "configure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "states",
+                        "type": "StateMachineStateConfigurer<OrderStatus, String>"
+                    }
+                ],
+                "description": "Configures the states for order state machine"
+            },
+            {
+                "name": "configure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "transitions",
+                        "type": "StateMachineTransitionConfigurer<OrderStatus, String>"
+                    }
+                ],
+                "description": "Configures the transitions for order state machine"
+            },
+            {
+                "name": "stateMachine",
+                "returnType": "StateMachine<OrderStatus, String>",
+                "parameters": [],
+                "description": "Creates and returns the state machine bean"
+            }
+        ]
+    },
+    {
+        "name": "RabbitMQConfig",
+        "package": "com.gradlemedium207.orderprocessing.config",
+        "type": "configuration",
+        "description": "Configuration class for RabbitMQ message queues and exchanges",
+        "dependencies": ["org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "orderExchange",
+                "returnType": "TopicExchange",
+                "parameters": [],
+                "description": "Creates order events exchange"
+            },
+            {
+                "name": "orderCreatedQueue",
+                "returnType": "Queue",
+                "parameters": [],
+                "description": "Creates queue for order created events"
+            },
+            {
+                "name": "orderCancelledQueue",
+                "returnType": "Queue",
+                "parameters": [],
+                "description": "Creates queue for order cancelled events"
+            },
+            {
+                "name": "inventoryQueue",
+                "returnType": "Queue",
+                "parameters": [],
+                "description": "Creates queue for inventory events"
+            },
+            {
+                "name": "bindOrderCreatedQueue",
+                "returnType": "Binding",
+                "parameters": [],
+                "description": "Binds order created queue to exchange"
+            },
+            {
+                "name": "bindOrderCancelledQueue",
+                "returnType": "Binding",
+                "parameters": [],
+                "description": "Binds order cancelled queue to exchange"
+            },
+            {
+                "name": "rabbitTemplate",
+                "returnType": "RabbitTemplate",
+                "parameters": [],
+                "description": "Creates RabbitMQ template for message publishing"
+            }
+        ]
+    }
+]

@@ -1,0 +1,629 @@
+[
+    {
+        "name": "InventoryDto",
+        "package": "com.gradlemedium207.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for inventory information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Inventory ID"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Associated product ID"
+            },
+            {
+                "name": "stockQuantity",
+                "type": "Integer",
+                "description": "Current stock quantity"
+            },
+            {
+                "name": "reservedQuantity",
+                "type": "Integer",
+                "description": "Reserved stock quantity"
+            },
+            {
+                "name": "reorderLevel",
+                "type": "Integer",
+                "description": "Reorder level threshold"
+            },
+            {
+                "name": "maxStockLevel",
+                "type": "Integer",
+                "description": "Maximum stock level"
+            },
+            {
+                "name": "warehouseLocation",
+                "type": "String",
+                "description": "Warehouse location"
+            },
+            {
+                "name": "availableQuantity",
+                "type": "Integer",
+                "description": "Available quantity (stock - reserved)"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get inventory ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set inventory ID"
+            },
+            {
+                "name": "getStockQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Get current stock quantity"
+            },
+            {
+                "name": "setStockQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "stockQuantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Set stock quantity"
+            },
+            {
+                "name": "getAvailableQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Get available quantity"
+            },
+            {
+                "name": "setAvailableQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "availableQuantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Set available quantity"
+            }
+        ]
+    },
+    {
+        "name": "SearchCriteriaDto",
+        "package": "com.gradlemedium207.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for search criteria and filters",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "searchTerm",
+                "type": "String",
+                "description": "Search term"
+            },
+            {
+                "name": "categoryId",
+                "type": "Long",
+                "description": "Category filter"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Brand filter"
+            },
+            {
+                "name": "minPrice",
+                "type": "BigDecimal",
+                "description": "Minimum price filter"
+            },
+            {
+                "name": "maxPrice",
+                "type": "BigDecimal",
+                "description": "Maximum price filter"
+            },
+            {
+                "name": "minRating",
+                "type": "Double",
+                "description": "Minimum rating filter"
+            },
+            {
+                "name": "attributes",
+                "type": "Map<String, String>",
+                "description": "Attribute filters"
+            },
+            {
+                "name": "sortBy",
+                "type": "String",
+                "description": "Sort field"
+            },
+            {
+                "name": "sortDirection",
+                "type": "String",
+                "description": "Sort direction (ASC, DESC)"
+            },
+            {
+                "name": "page",
+                "type": "Integer",
+                "description": "Page number"
+            },
+            {
+                "name": "size",
+                "type": "Integer",
+                "description": "Page size"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getSearchTerm",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get search term"
+            },
+            {
+                "name": "setSearchTerm",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "searchTerm",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set search term"
+            },
+            {
+                "name": "getCategoryId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get category ID filter"
+            },
+            {
+                "name": "setCategoryId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set category ID filter"
+            },
+            {
+                "name": "getMinPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Get minimum price filter"
+            },
+            {
+                "name": "setMinPrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Set minimum price filter"
+            }
+        ]
+    },
+    {
+        "name": "ProductMapper",
+        "package": "com.gradlemedium207.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper for converting between Product entity and ProductDto",
+        "dependencies": ["com.gradlemedium207.productcatalog.model.Product", "com.gradlemedium207.productcatalog.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Convert Product entity to ProductDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Product",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Convert ProductDto to Product entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<Product>"
+                    }
+                ],
+                "description": "Convert list of Product entities to ProductDto list"
+            },
+            {
+                "name": "toEntityList",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "productDtos",
+                        "type": "List<ProductDto>"
+                    }
+                ],
+                "description": "Convert list of ProductDto to Product entity list"
+            },
+            {
+                "name": "updateEntityFromDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    },
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Update Product entity from ProductDto"
+            }
+        ]
+    },
+    {
+        "name": "CategoryMapper",
+        "package": "com.gradlemedium207.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper for converting between Category entity and CategoryDto",
+        "dependencies": ["com.gradlemedium207.productcatalog.model.Category", "com.gradlemedium207.productcatalog.dto.CategoryDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Convert Category entity to CategoryDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Category",
+                "parameters": [
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Convert CategoryDto to Category entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "categories",
+                        "type": "List<Category>"
+                    }
+                ],
+                "description": "Convert list of Category entities to CategoryDto list"
+            },
+            {
+                "name": "toEntityList",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "categoryDtos",
+                        "type": "List<CategoryDto>"
+                    }
+                ],
+                "description": "Convert list of CategoryDto to Category entity list"
+            },
+            {
+                "name": "toDtoHierarchy",
+                "returnType": "List<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "categories",
+                        "type": "List<Category>"
+                    }
+                ],
+                "description": "Convert Category hierarchy to CategoryDto hierarchy"
+            }
+        ]
+    },
+    {
+        "name": "InventoryMapper",
+        "package": "com.gradlemedium207.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper for converting between Inventory entity and InventoryDto",
+        "dependencies": ["com.gradlemedium207.productcatalog.model.Inventory", "com.gradlemedium207.productcatalog.dto.InventoryDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "InventoryDto",
+                "parameters": [
+                    {
+                        "name": "inventory",
+                        "type": "Inventory"
+                    }
+                ],
+                "description": "Convert Inventory entity to InventoryDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Inventory",
+                "parameters": [
+                    {
+                        "name": "inventoryDto",
+                        "type": "InventoryDto"
+                    }
+                ],
+                "description": "Convert InventoryDto to Inventory entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<InventoryDto>",
+                "parameters": [
+                    {
+                        "name": "inventories",
+                        "type": "List<Inventory>"
+                    }
+                ],
+                "description": "Convert list of Inventory entities to InventoryDto list"
+            },
+            {
+                "name": "updateEntityFromDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "inventoryDto",
+                        "type": "InventoryDto"
+                    },
+                    {
+                        "name": "inventory",
+                        "type": "Inventory"
+                    }
+                ],
+                "description": "Update Inventory entity from InventoryDto"
+            }
+        ]
+    },
+    {
+        "name": "ProductReviewMapper",
+        "package": "com.gradlemedium207.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper for converting between ProductReview entity and ProductReviewDto",
+        "dependencies": ["com.gradlemedium207.productcatalog.model.ProductReview", "com.gradlemedium207.productcatalog.dto.ProductReviewDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "ProductReviewDto",
+                "parameters": [
+                    {
+                        "name": "productReview",
+                        "type": "ProductReview"
+                    }
+                ],
+                "description": "Convert ProductReview entity to ProductReviewDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "ProductReview",
+                "parameters": [
+                    {
+                        "name": "productReviewDto",
+                        "type": "ProductReviewDto"
+                    }
+                ],
+                "description": "Convert ProductReviewDto to ProductReview entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<ProductReviewDto>",
+                "parameters": [
+                    {
+                        "name": "productReviews",
+                        "type": "List<ProductReview>"
+                    }
+                ],
+                "description": "Convert list of ProductReview entities to ProductReviewDto list"
+            },
+            {
+                "name": "updateEntityFromDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productReviewDto",
+                        "type": "ProductReviewDto"
+                    },
+                    {
+                        "name": "productReview",
+                        "type": "ProductReview"
+                    }
+                ],
+                "description": "Update ProductReview entity from ProductReviewDto"
+            }
+        ]
+    },
+    {
+        "name": "CsvUtils",
+        "package": "com.gradlemedium207.productcatalog.util",
+        "type": "utility",
+        "description": "Utility class for CSV file operations in bulk product management",
+        "dependencies": ["com.gradlemedium207.productcatalog.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "parseCsvToProductList",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "csvContent",
+                        "type": "String"
+                    }
+                ],
+                "description": "Parse CSV content to product list"
+            },
+            {
+                "name": "parseMultipartFileToCsv",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "file",
+                        "type": "MultipartFile"
+                    }
+                ],
+                "description": "Parse multipart file to product list"
+            },
+            {
+                "name": "generateCsvFromProductList",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<ProductDto>"
+                    }
+                ],
+                "description": "Generate CSV content from product list"
+            },
+            {
+                "name": "generateCsvBytes",
+                "returnType": "byte[]",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<ProductDto>"
+                    }
+                ],
+                "description": "Generate CSV bytes from product list"
+            },
+            {
+                "name": "validateCsvHeaders",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "headers",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Validate CSV headers"
+            },
+            {
+                "name": "getCsvHeaders",
+                "returnType": "String[]",
+                "parameters": [],
+                "description": "Get expected CSV headers"
+            }
+        ]
+    },
+    {
+        "name": "ExcelUtils",
+        "package": "com.gradlemedium207.productcatalog.util",
+        "type": "utility",
+        "description": "Utility class for Excel file operations in bulk product management",
+        "dependencies": ["com.gradlemedium207.productcatalog.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "parseExcelToProductList",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "excelFile",
+                        "type": "MultipartFile"
+                    }
+                ],
+                "description": "Parse Excel file to product list"
+            },
+            {
+                "name": "generateExcelFromProductList",
+                "returnType": "byte[]",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<ProductDto>"
+                    }
+                ],
+                "description": "Generate Excel bytes from product list"
+            },
+            {
+                "name": "validateExcelHeaders",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "headers",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Validate Excel headers"
+            },
+            {
+                "name": "getExcelHeaders",
+                "returnType": "String[]",
+                "parameters": [],
+                "description": "Get expected Excel headers"
+            },
+            {
+                "name": "createWorkbook",
+                "returnType": "Workbook",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<ProductDto>"
+                    }
+                ],
+                "description": "Create Excel workbook from product list"
+            },
+            {
+                "name": "readWorkbook",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "workbook",
+                        "type": "Workbook"
+                    }
+                ],
+                "description": "Read product list from Excel workbook"
+            }
+        ]
+    }
+]

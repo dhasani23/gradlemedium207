@@ -1,0 +1,277 @@
+{
+    "module": "Common",
+    "description": "The foundational module that provides shared utilities, common data transfer objects (DTOs), exception handling classes, validation annotations, and utility classes used across all other modules. This module contains base entities, common constants, shared enums, custom exceptions, utility methods for date/time operations, string manipulations, and validation helpers. It also includes common configuration classes and shared interfaces that define contracts between modules.",
+    "file_count": 25,
+    "module_path": "common",
+    "internal_dependencies": [],
+    "external_dependencies": {
+        "spring-boot-starter": "1.5.22.RELEASE",
+        "spring-boot-starter-validation": "1.5.22.RELEASE",
+        "jackson-databind": "2.8.11",
+        "commons-lang3": "3.5"
+    },
+    "classes": [
+        {
+            "name": "BaseEntity",
+            "package": "com.gradlemedium207.common.entity",
+            "type": "model",
+            "description": "Base entity class that provides common fields like id, createdDate, updatedDate, and version for all entities in the system",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApiResponse",
+            "package": "com.gradlemedium207.common.dto",
+            "type": "dto",
+            "description": "Generic API response wrapper that provides consistent response structure across all REST endpoints with success status, message, and data payload",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ErrorResponse",
+            "package": "com.gradlemedium207.common.dto",
+            "type": "dto",
+            "description": "Standardized error response DTO that contains error code, message, timestamp, and field-specific validation errors",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PagedResponse",
+            "package": "com.gradlemedium207.common.dto",
+            "type": "dto",
+            "description": "Generic paginated response wrapper that includes page metadata like total pages, current page, page size, and total elements along with the data",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "BaseException",
+            "package": "com.gradlemedium207.common.exception",
+            "type": "exception",
+            "description": "Base exception class that provides common exception functionality and error code handling for all custom exceptions in the system",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "BusinessException",
+            "package": "com.gradlemedium207.common.exception",
+            "type": "exception",
+            "description": "Business logic exception that represents errors in business rules validation and processing",
+            "dependencies": ["com.gradlemedium207.common.exception.BaseException"],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "ValidationException",
+            "package": "com.gradlemedium207.common.exception",
+            "type": "exception",
+            "description": "Exception for data validation failures with support for field-level error messages",
+            "dependencies": ["com.gradlemedium207.common.exception.BaseException"],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "ResourceNotFoundException",
+            "package": "com.gradlemedium207.common.exception",
+            "type": "exception",
+            "description": "Exception thrown when a requested resource is not found in the system",
+            "dependencies": ["com.gradlemedium207.common.exception.BaseException"],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "GlobalExceptionHandler",
+            "package": "com.gradlemedium207.common.exception",
+            "type": "controller",
+            "description": "Global exception handler that provides centralized exception handling across all REST endpoints with proper HTTP status codes and error responses",
+            "dependencies": ["com.gradlemedium207.common.dto.ErrorResponse", "com.gradlemedium207.common.exception.BaseException", "com.gradlemedium207.common.exception.BusinessException", "com.gradlemedium207.common.exception.ValidationException", "com.gradlemedium207.common.exception.ResourceNotFoundException"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DateTimeUtils",
+            "package": "com.gradlemedium207.common.util",
+            "type": "utility",
+            "description": "Utility class for date and time operations including formatting, parsing, timezone conversions, and date calculations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StringUtils",
+            "package": "com.gradlemedium207.common.util",
+            "type": "utility",
+            "description": "Utility class for string operations including validation, formatting, normalization, and common string manipulations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ValidationUtils",
+            "package": "com.gradlemedium207.common.util",
+            "type": "utility",
+            "description": "Utility class for common validation operations including email validation, phone number validation, and data format validation",
+            "dependencies": ["com.gradlemedium207.common.exception.ValidationException"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JsonUtils",
+            "package": "com.gradlemedium207.common.util",
+            "type": "utility",
+            "description": "Utility class for JSON serialization and deserialization operations with error handling and type conversion support",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EncryptionUtils",
+            "package": "com.gradlemedium207.common.util",
+            "type": "utility",
+            "description": "Utility class for encryption and hashing operations including password hashing, data encryption, and secure random generation",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CommonConstants",
+            "package": "com.gradlemedium207.common.constants",
+            "type": "constants",
+            "description": "Central repository for all application-wide constants including status codes, default values, configuration keys, and system-wide enumerations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ErrorConstants",
+            "package": "com.gradlemedium207.common.constants",
+            "type": "constants",
+            "description": "Constants class containing all error codes, error messages, and exception-related constants used across the application",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Status",
+            "package": "com.gradlemedium207.common.enums",
+            "type": "enum",
+            "description": "Enumeration for common status values like ACTIVE, INACTIVE, PENDING, DELETED used across different entities",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Priority",
+            "package": "com.gradlemedium207.common.enums",
+            "type": "enum",
+            "description": "Enumeration for priority levels like HIGH, MEDIUM, LOW used for task prioritization and processing",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SortOrder",
+            "package": "com.gradlemedium207.common.enums",
+            "type": "enum",
+            "description": "Enumeration for sorting order values ASC and DESC used in data retrieval and pagination",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ValidEmail",
+            "package": "com.gradlemedium207.common.validation",
+            "type": "annotation",
+            "description": "Custom validation annotation for email address validation with configurable validation rules",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EmailValidator",
+            "package": "com.gradlemedium207.common.validation",
+            "type": "validator",
+            "description": "Validator implementation for ValidEmail annotation that performs email format validation",
+            "dependencies": ["com.gradlemedium207.common.validation.ValidEmail"],
+            "implements": ["javax.validation.ConstraintValidator"],
+            "extends": ""
+        },
+        {
+            "name": "ValidPhoneNumber",
+            "package": "com.gradlemedium207.common.validation",
+            "type": "annotation",
+            "description": "Custom validation annotation for phone number validation with support for different formats and countries",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PhoneNumberValidator",
+            "package": "com.gradlemedium207.common.validation",
+            "type": "validator",
+            "description": "Validator implementation for ValidPhoneNumber annotation that performs phone number format validation",
+            "dependencies": ["com.gradlemedium207.common.validation.ValidPhoneNumber"],
+            "implements": ["javax.validation.ConstraintValidator"],
+            "extends": ""
+        },
+        {
+            "name": "CommonConfig",
+            "package": "com.gradlemedium207.common.config",
+            "type": "configuration",
+            "description": "Common configuration class that provides beans and configuration for utilities, validation, and shared components",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuditingConfig",
+            "package": "com.gradlemedium207.common.config",
+            "type": "configuration",
+            "description": "Configuration class for JPA auditing that enables automatic creation and modification date tracking for entities",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "common/build.gradle",
+            "description": "Gradle build file for the Common module with dependencies and build configuration"
+        },
+        {
+            "path": "common/src/main/resources/application-common.properties",
+            "description": "Configuration properties specific to the Common module including validation settings and utility configurations"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium207.common.enums.Status",
+        "com.gradlemedium207.common.enums.Priority",
+        "com.gradlemedium207.common.enums.SortOrder",
+        "com.gradlemedium207.common.constants.CommonConstants",
+        "com.gradlemedium207.common.constants.ErrorConstants",
+        "com.gradlemedium207.common.entity.BaseEntity",
+        "com.gradlemedium207.common.dto.ApiResponse",
+        "com.gradlemedium207.common.dto.ErrorResponse",
+        "com.gradlemedium207.common.dto.PagedResponse",
+        "com.gradlemedium207.common.exception.BaseException",
+        "com.gradlemedium207.common.exception.BusinessException",
+        "com.gradlemedium207.common.exception.ValidationException",
+        "com.gradlemedium207.common.exception.ResourceNotFoundException",
+        "com.gradlemedium207.common.util.DateTimeUtils",
+        "com.gradlemedium207.common.util.StringUtils",
+        "com.gradlemedium207.common.util.JsonUtils",
+        "com.gradlemedium207.common.util.EncryptionUtils",
+        "com.gradlemedium207.common.util.ValidationUtils",
+        "com.gradlemedium207.common.validation.ValidEmail",
+        "com.gradlemedium207.common.validation.EmailValidator",
+        "com.gradlemedium207.common.validation.ValidPhoneNumber",
+        "com.gradlemedium207.common.validation.PhoneNumberValidator",
+        "com.gradlemedium207.common.config.CommonConfig",
+        "com.gradlemedium207.common.config.AuditingConfig",
+        "com.gradlemedium207.common.exception.GlobalExceptionHandler"
+    ]
+}

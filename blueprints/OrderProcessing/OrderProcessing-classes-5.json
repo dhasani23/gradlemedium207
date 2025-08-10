@@ -1,0 +1,330 @@
+[
+    {
+        "name": "OrderProcessingException",
+        "package": "com.gradlemedium207.orderprocessing.exception",
+        "type": "exception",
+        "description": "Base exception for order processing operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "java.lang.Exception",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Error code associated with the exception"
+            },
+            {
+                "name": "errorMessage",
+                "type": "String",
+                "description": "Detailed error message"
+            }
+        ],
+        "methods": [
+            {
+                "name": "OrderProcessingException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message"
+            },
+            {
+                "name": "OrderProcessingException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with message and cause"
+            },
+            {
+                "name": "OrderProcessingException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error code and message"
+            },
+            {
+                "name": "getErrorCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the error code"
+            },
+            {
+                "name": "getErrorMessage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the error message"
+            }
+        ]
+    },
+    {
+        "name": "InsufficientInventoryException",
+        "package": "com.gradlemedium207.orderprocessing.exception",
+        "type": "exception",
+        "description": "Exception thrown when inventory is insufficient for order",
+        "dependencies": ["com.gradlemedium207.orderprocessing.exception.OrderProcessingException"],
+        "implements": [],
+        "extends": "com.gradlemedium207.orderprocessing.exception.OrderProcessingException",
+        "fields": [
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "ID of the product with insufficient inventory"
+            },
+            {
+                "name": "requestedQuantity",
+                "type": "Integer",
+                "description": "Quantity that was requested"
+            },
+            {
+                "name": "availableQuantity",
+                "type": "Integer",
+                "description": "Quantity that is available"
+            }
+        ],
+        "methods": [
+            {
+                "name": "InsufficientInventoryException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "requestedQuantity",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "availableQuantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Constructor with inventory details"
+            },
+            {
+                "name": "getProductId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the product ID"
+            },
+            {
+                "name": "getRequestedQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Returns the requested quantity"
+            },
+            {
+                "name": "getAvailableQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Returns the available quantity"
+            }
+        ]
+    },
+    {
+        "name": "InvalidOrderStateException",
+        "package": "com.gradlemedium207.orderprocessing.exception",
+        "type": "exception",
+        "description": "Exception thrown for invalid order state transitions",
+        "dependencies": ["com.gradlemedium207.orderprocessing.exception.OrderProcessingException"],
+        "implements": [],
+        "extends": "com.gradlemedium207.orderprocessing.exception.OrderProcessingException",
+        "fields": [
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "ID of the order with invalid state"
+            },
+            {
+                "name": "currentState",
+                "type": "OrderStatus",
+                "description": "Current state of the order"
+            },
+            {
+                "name": "attemptedState",
+                "type": "OrderStatus",
+                "description": "State that was attempted to transition to"
+            }
+        ],
+        "methods": [
+            {
+                "name": "InvalidOrderStateException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "currentState",
+                        "type": "OrderStatus"
+                    },
+                    {
+                        "name": "attemptedState",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Constructor with order state details"
+            },
+            {
+                "name": "getOrderId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the order ID"
+            },
+            {
+                "name": "getCurrentState",
+                "returnType": "OrderStatus",
+                "parameters": [],
+                "description": "Returns the current state"
+            },
+            {
+                "name": "getAttemptedState",
+                "returnType": "OrderStatus",
+                "parameters": [],
+                "description": "Returns the attempted state"
+            }
+        ]
+    },
+    {
+        "name": "CartNotFoundException",
+        "package": "com.gradlemedium207.orderprocessing.exception",
+        "type": "exception",
+        "description": "Exception thrown when shopping cart is not found",
+        "dependencies": ["com.gradlemedium207.orderprocessing.exception.OrderProcessingException"],
+        "implements": [],
+        "extends": "com.gradlemedium207.orderprocessing.exception.OrderProcessingException",
+        "fields": [
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "ID of the user whose cart was not found"
+            },
+            {
+                "name": "cartId",
+                "type": "Long",
+                "description": "ID of the cart that was not found"
+            }
+        ],
+        "methods": [
+            {
+                "name": "CartNotFoundException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Constructor with user ID"
+            },
+            {
+                "name": "CartNotFoundException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Constructor with user ID and cart ID"
+            },
+            {
+                "name": "getUserId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the user ID"
+            },
+            {
+                "name": "getCartId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the cart ID"
+            }
+        ]
+    },
+    {
+        "name": "OrderNotFoundException",
+        "package": "com.gradlemedium207.orderprocessing.exception",
+        "type": "exception",
+        "description": "Exception thrown when order is not found",
+        "dependencies": ["com.gradlemedium207.orderprocessing.exception.OrderProcessingException"],
+        "implements": [],
+        "extends": "com.gradlemedium207.orderprocessing.exception.OrderProcessingException",
+        "fields": [
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "ID of the order that was not found"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "ID of the user who was looking for the order"
+            }
+        ],
+        "methods": [
+            {
+                "name": "OrderNotFoundException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Constructor with order ID"
+            },
+            {
+                "name": "OrderNotFoundException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Constructor with order ID and user ID"
+            },
+            {
+                "name": "getOrderId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the order ID"
+            },
+            {
+                "name": "getUserId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the user ID"
+            }
+        ]
+    }
+]

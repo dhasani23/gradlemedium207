@@ -1,0 +1,728 @@
+[
+    {
+        "name": "ProductReviewService",
+        "package": "com.gradlemedium207.productcatalog.service",
+        "type": "service",
+        "description": "Service for managing product reviews and ratings",
+        "dependencies": ["com.gradlemedium207.productcatalog.repository.ProductReviewRepository", "com.gradlemedium207.productcatalog.mapper.ProductReviewMapper"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productReviewRepository",
+                "type": "ProductReviewRepository",
+                "description": "Product review repository dependency"
+            },
+            {
+                "name": "productReviewMapper",
+                "type": "ProductReviewMapper",
+                "description": "Product review mapper dependency"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getReviewsByProductId",
+                "returnType": "List<ProductReviewDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get reviews for a product"
+            },
+            {
+                "name": "createReview",
+                "returnType": "ProductReviewDto",
+                "parameters": [
+                    {
+                        "name": "reviewDto",
+                        "type": "ProductReviewDto"
+                    }
+                ],
+                "description": "Create a new review"
+            },
+            {
+                "name": "updateReview",
+                "returnType": "ProductReviewDto",
+                "parameters": [
+                    {
+                        "name": "reviewId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "reviewDto",
+                        "type": "ProductReviewDto"
+                    }
+                ],
+                "description": "Update an existing review"
+            },
+            {
+                "name": "deleteReview",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "reviewId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete a review"
+            },
+            {
+                "name": "approveReview",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "reviewId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Approve a review"
+            },
+            {
+                "name": "getAverageRating",
+                "returnType": "Double",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get average rating for a product"
+            },
+            {
+                "name": "getReviewCount",
+                "returnType": "Integer",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get review count for a product"
+            }
+        ]
+    },
+    {
+        "name": "PricingService",
+        "package": "com.gradlemedium207.productcatalog.service",
+        "type": "service",
+        "description": "Service for product pricing strategies and calculations",
+        "dependencies": ["com.gradlemedium207.productcatalog.repository.PricingRuleRepository", "com.gradlemedium207.productcatalog.model.Product", "com.gradlemedium207.productcatalog.model.PricingRule"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "pricingRuleRepository",
+                "type": "PricingRuleRepository",
+                "description": "Pricing rule repository dependency"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculatePrice",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Calculate price for a product with quantity"
+            },
+            {
+                "name": "getApplicablePricingRules",
+                "returnType": "List<PricingRule>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Get applicable pricing rules for a product"
+            },
+            {
+                "name": "createPricingRule",
+                "returnType": "PricingRule",
+                "parameters": [
+                    {
+                        "name": "pricingRule",
+                        "type": "PricingRule"
+                    }
+                ],
+                "description": "Create a new pricing rule"
+            },
+            {
+                "name": "updatePricingRule",
+                "returnType": "PricingRule",
+                "parameters": [
+                    {
+                        "name": "ruleId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "pricingRule",
+                        "type": "PricingRule"
+                    }
+                ],
+                "description": "Update an existing pricing rule"
+            },
+            {
+                "name": "deletePricingRule",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "ruleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete a pricing rule"
+            },
+            {
+                "name": "activatePricingRule",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "ruleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Activate a pricing rule"
+            },
+            {
+                "name": "deactivatePricingRule",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "ruleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deactivate a pricing rule"
+            }
+        ]
+    },
+    {
+        "name": "ProductRecommendationService",
+        "package": "com.gradlemedium207.productcatalog.service",
+        "type": "service",
+        "description": "Service for generating product recommendations based on various algorithms",
+        "dependencies": ["com.gradlemedium207.productcatalog.service.ProductService", "com.gradlemedium207.productcatalog.repository.ProductReviewRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Product service dependency"
+            },
+            {
+                "name": "productReviewRepository",
+                "type": "ProductReviewRepository",
+                "description": "Product review repository dependency"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getRecommendedProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get recommended products for a given product"
+            },
+            {
+                "name": "getRecommendationsForUser",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get personalized recommendations for a user"
+            },
+            {
+                "name": "getPopularProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get popular products"
+            },
+            {
+                "name": "getTrendingProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get trending products"
+            },
+            {
+                "name": "getSimilarProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get similar products based on attributes"
+            },
+            {
+                "name": "getFrequentlyBoughtTogether",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get products frequently bought together"
+            }
+        ]
+    },
+    {
+        "name": "BulkProductService",
+        "package": "com.gradlemedium207.productcatalog.service",
+        "type": "service",
+        "description": "Service for bulk product operations like import, export, and batch updates",
+        "dependencies": ["com.gradlemedium207.productcatalog.service.ProductService", "com.gradlemedium207.productcatalog.util.CsvUtils", "com.gradlemedium207.productcatalog.util.ExcelUtils"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Product service dependency"
+            },
+            {
+                "name": "csvUtils",
+                "type": "CsvUtils",
+                "description": "CSV utility dependency"
+            },
+            {
+                "name": "excelUtils",
+                "type": "ExcelUtils",
+                "description": "Excel utility dependency"
+            }
+        ],
+        "methods": [
+            {
+                "name": "importProductsFromCsv",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "csvFile",
+                        "type": "MultipartFile"
+                    }
+                ],
+                "description": "Import products from CSV file"
+            },
+            {
+                "name": "importProductsFromExcel",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "excelFile",
+                        "type": "MultipartFile"
+                    }
+                ],
+                "description": "Import products from Excel file"
+            },
+            {
+                "name": "exportProductsToCsv",
+                "returnType": "byte[]",
+                "parameters": [
+                    {
+                        "name": "productIds",
+                        "type": "List<Long>"
+                    }
+                ],
+                "description": "Export products to CSV format"
+            },
+            {
+                "name": "exportProductsToExcel",
+                "returnType": "byte[]",
+                "parameters": [
+                    {
+                        "name": "productIds",
+                        "type": "List<Long>"
+                    }
+                ],
+                "description": "Export products to Excel format"
+            },
+            {
+                "name": "bulkUpdateProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "productUpdates",
+                        "type": "List<ProductDto>"
+                    }
+                ],
+                "description": "Bulk update products"
+            },
+            {
+                "name": "bulkDeleteProducts",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productIds",
+                        "type": "List<Long>"
+                    }
+                ],
+                "description": "Bulk delete products"
+            },
+            {
+                "name": "validateBulkImport",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<ProductDto>"
+                    }
+                ],
+                "description": "Validate bulk import data"
+            }
+        ]
+    },
+    {
+        "name": "ProductRepository",
+        "package": "com.gradlemedium207.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for product data access operations",
+        "dependencies": ["com.gradlemedium207.productcatalog.model.Product"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by name"
+            },
+            {
+                "name": "findBySku",
+                "returnType": "Product",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find product by SKU"
+            },
+            {
+                "name": "findByCategoryId",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find products by category ID"
+            },
+            {
+                "name": "findByBrand",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "brand",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by brand"
+            },
+            {
+                "name": "findByPriceBetween",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Find products within price range"
+            },
+            {
+                "name": "findByIsActiveTrue",
+                "returnType": "List<Product>",
+                "parameters": [],
+                "description": "Find active products"
+            },
+            {
+                "name": "findByNameContainingIgnoreCase",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products with name containing text"
+            }
+        ]
+    },
+    {
+        "name": "CategoryRepository",
+        "package": "com.gradlemedium207.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for category data access operations",
+        "dependencies": ["com.gradlemedium207.productcatalog.model.Category"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Category",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find category by name"
+            },
+            {
+                "name": "findByParentCategoryId",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "parentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find categories by parent ID"
+            },
+            {
+                "name": "findByParentCategoryIsNull",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Find root categories"
+            },
+            {
+                "name": "findByIsActiveTrue",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Find active categories"
+            },
+            {
+                "name": "findByIsActiveTrueOrderBySortOrder",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Find active categories ordered by sort order"
+            }
+        ]
+    },
+    {
+        "name": "ProductAttributeRepository",
+        "package": "com.gradlemedium207.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for product attribute data access operations",
+        "dependencies": ["com.gradlemedium207.productcatalog.model.ProductAttribute"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "List<ProductAttribute>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find attributes by product ID"
+            },
+            {
+                "name": "findByAttributeName",
+                "returnType": "List<ProductAttribute>",
+                "parameters": [
+                    {
+                        "name": "attributeName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find attributes by name"
+            },
+            {
+                "name": "findByProductIdAndAttributeName",
+                "returnType": "ProductAttribute",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "attributeName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find attribute by product ID and name"
+            },
+            {
+                "name": "findByAttributeType",
+                "returnType": "List<ProductAttribute>",
+                "parameters": [
+                    {
+                        "name": "attributeType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find attributes by type"
+            }
+        ]
+    },
+    {
+        "name": "ProductVariantRepository",
+        "package": "com.gradlemedium207.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for product variant data access operations",
+        "dependencies": ["com.gradlemedium207.productcatalog.model.ProductVariant"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "List<ProductVariant>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find variants by product ID"
+            },
+            {
+                "name": "findBySku",
+                "returnType": "ProductVariant",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find variant by SKU"
+            },
+            {
+                "name": "findByStockQuantityGreaterThan",
+                "returnType": "List<ProductVariant>",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Find variants with stock greater than quantity"
+            },
+            {
+                "name": "findByProductIdAndVariantName",
+                "returnType": "ProductVariant",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "variantName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find variant by product ID and name"
+            }
+        ]
+    },
+    {
+        "name": "ProductImageRepository",
+        "package": "com.gradlemedium207.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for product image data access operations",
+        "dependencies": ["com.gradlemedium207.productcatalog.model.ProductImage"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "List<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find images by product ID"
+            },
+            {
+                "name": "findByProductIdAndIsPrimaryTrue",
+                "returnType": "ProductImage",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find primary image by product ID"
+            },
+            {
+                "name": "findByProductIdOrderBySortOrder",
+                "returnType": "List<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find images by product ID ordered by sort order"
+            }
+        ]
+    }
+]

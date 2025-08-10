@@ -1,0 +1,242 @@
+[
+    {
+        "name": "PaymentStatus",
+        "package": "com.gradlemedium207.paymentgateway.enums",
+        "type": "enum",
+        "description": "Enumeration defining various payment statuses like PENDING, AUTHORIZED, CAPTURED, FAILED, REFUNDED",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "PENDING",
+                "type": "PaymentStatus",
+                "description": "Payment is pending processing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "values",
+                "returnType": "PaymentStatus[]",
+                "parameters": [],
+                "description": "Returns array of all enum values"
+            }
+        ]
+    },
+    {
+        "name": "PaymentMethodType",
+        "package": "com.gradlemedium207.paymentgateway.enums",
+        "type": "enum",
+        "description": "Enumeration for different payment method types like CREDIT_CARD, DEBIT_CARD, DIGITAL_WALLET, BANK_TRANSFER",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "CREDIT_CARD",
+                "type": "PaymentMethodType",
+                "description": "Credit card payment method"
+            }
+        ],
+        "methods": [
+            {
+                "name": "values",
+                "returnType": "PaymentMethodType[]",
+                "parameters": [],
+                "description": "Returns array of all enum values"
+            }
+        ]
+    },
+    {
+        "name": "PaymentGatewayType",
+        "package": "com.gradlemedium207.paymentgateway.enums",
+        "type": "enum",
+        "description": "Enumeration for supported payment gateways like STRIPE, PAYPAL, SQUARE",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "STRIPE",
+                "type": "PaymentGatewayType",
+                "description": "Stripe payment gateway"
+            }
+        ],
+        "methods": [
+            {
+                "name": "values",
+                "returnType": "PaymentGatewayType[]",
+                "parameters": [],
+                "description": "Returns array of all enum values"
+            }
+        ]
+    },
+    {
+        "name": "CurrencyType",
+        "package": "com.gradlemedium207.paymentgateway.enums",
+        "type": "enum",
+        "description": "Enumeration for supported currencies like USD, EUR, GBP with conversion utilities",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "USD",
+                "type": "CurrencyType",
+                "description": "US Dollar currency"
+            }
+        ],
+        "methods": [
+            {
+                "name": "values",
+                "returnType": "CurrencyType[]",
+                "parameters": [],
+                "description": "Returns array of all enum values"
+            }
+        ]
+    },
+    {
+        "name": "PaymentMethod",
+        "package": "com.gradlemedium207.paymentgateway.model",
+        "type": "model",
+        "description": "Entity representing different payment methods like credit cards, digital wallets, and bank transfers with encrypted storage",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the payment method"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the payment method ID"
+            }
+        ]
+    },
+    {
+        "name": "Payment",
+        "package": "com.gradlemedium207.paymentgateway.model",
+        "type": "model",
+        "description": "Core payment entity that tracks payment transactions with status, amount, currency, and gateway information",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.paymentgateway.model.PaymentMethod"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the payment"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the payment ID"
+            }
+        ]
+    },
+    {
+        "name": "PaymentTransaction",
+        "package": "com.gradlemedium207.paymentgateway.model",
+        "type": "model",
+        "description": "Entity representing individual payment transactions including authorization, capture, refund operations",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.paymentgateway.model.Payment"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the transaction"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the transaction ID"
+            }
+        ]
+    },
+    {
+        "name": "PaymentGatewayConfig",
+        "package": "com.gradlemedium207.paymentgateway.model",
+        "type": "model",
+        "description": "Configuration entity for payment gateway settings and credentials with encryption support",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the configuration"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the configuration ID"
+            }
+        ]
+    },
+    {
+        "name": "PaymentAuditLog",
+        "package": "com.gradlemedium207.paymentgateway.model",
+        "type": "model",
+        "description": "Audit log entity for tracking all payment-related activities and changes for compliance",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the audit log entry"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the audit log ID"
+            }
+        ]
+    },
+    {
+        "name": "PaymentRequest",
+        "package": "com.gradlemedium207.paymentgateway.dto",
+        "type": "dto",
+        "description": "Data transfer object for payment processing requests containing amount, payment method, and order details",
+        "dependencies": ["com.gradlemedium207.paymentgateway.enums.PaymentMethodType", "com.gradlemedium207.paymentgateway.enums.CurrencyType"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Order ID for the payment"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getOrderId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the order ID"
+            }
+        ]
+    }
+]

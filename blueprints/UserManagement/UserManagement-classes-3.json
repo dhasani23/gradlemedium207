@@ -1,0 +1,508 @@
+[
+    {
+        "name": "CustomUserDetails",
+        "package": "com.gradlemedium207.usermanagement.security",
+        "type": "security",
+        "description": "Custom user details implementation for Spring Security",
+        "dependencies": ["com.gradlemedium207.usermanagement.model.User", "org.springframework.security.core.userdetails.UserDetails"],
+        "implements": ["org.springframework.security.core.userdetails.UserDetails"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "user",
+                "type": "User",
+                "description": "The user entity"
+            },
+            {
+                "name": "authorities",
+                "type": "Collection<? extends GrantedAuthority>",
+                "description": "User authorities/roles"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAuthorities",
+                "returnType": "Collection<? extends GrantedAuthority>",
+                "parameters": [],
+                "description": "Get user authorities"
+            },
+            {
+                "name": "getPassword",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get user password"
+            },
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get username"
+            },
+            {
+                "name": "isAccountNonExpired",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if account is not expired"
+            },
+            {
+                "name": "isAccountNonLocked",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if account is not locked"
+            },
+            {
+                "name": "isCredentialsNonExpired",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if credentials are not expired"
+            },
+            {
+                "name": "isEnabled",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if user is enabled"
+            }
+        ]
+    },
+    {
+        "name": "UserDetailsServiceImpl",
+        "package": "com.gradlemedium207.usermanagement.security",
+        "type": "service",
+        "description": "Implementation of UserDetailsService for Spring Security integration",
+        "dependencies": ["com.gradlemedium207.usermanagement.repository.UserRepository", "com.gradlemedium207.usermanagement.security.CustomUserDetails", "org.springframework.security.core.userdetails.UserDetailsService"],
+        "implements": ["org.springframework.security.core.userdetails.UserDetailsService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "Repository for user entities"
+            }
+        ],
+        "methods": [
+            {
+                "name": "loadUserByUsername",
+                "returnType": "UserDetails",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Load user by username for authentication"
+            },
+            {
+                "name": "createUserDetails",
+                "returnType": "CustomUserDetails",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Create user details from user entity"
+            },
+            {
+                "name": "getAuthorities",
+                "returnType": "Collection<? extends GrantedAuthority>",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Get authorities for a user"
+            }
+        ]
+    },
+    {
+        "name": "JwtAuthenticationFilter",
+        "package": "com.gradlemedium207.usermanagement.security",
+        "type": "filter",
+        "description": "Filter for JWT token validation and authentication",
+        "dependencies": ["com.gradlemedium207.usermanagement.service.JwtTokenService", "com.gradlemedium207.usermanagement.service.UserService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "jwtTokenService",
+                "type": "JwtTokenService",
+                "description": "Service for JWT token operations"
+            },
+            {
+                "name": "userService",
+                "type": "UserService",
+                "description": "Service for user operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "doFilterInternal",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "filterChain",
+                        "type": "FilterChain"
+                    }
+                ],
+                "description": "Filter method for JWT authentication"
+            },
+            {
+                "name": "getTokenFromRequest",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Extract JWT token from request"
+            },
+            {
+                "name": "authenticateUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Authenticate user based on JWT token"
+            }
+        ]
+    },
+    {
+        "name": "SecurityConfig",
+        "package": "com.gradlemedium207.usermanagement.config",
+        "type": "configuration",
+        "description": "Spring Security configuration for authentication and authorization",
+        "dependencies": ["com.gradlemedium207.usermanagement.service.AuthenticationService", "com.gradlemedium207.usermanagement.security.JwtAuthenticationFilter"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "authenticationService",
+                "type": "AuthenticationService",
+                "description": "Service for authentication operations"
+            },
+            {
+                "name": "jwtAuthenticationFilter",
+                "type": "JwtAuthenticationFilter",
+                "description": "JWT authentication filter"
+            }
+        ],
+        "methods": [
+            {
+                "name": "configure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "http",
+                        "type": "HttpSecurity"
+                    }
+                ],
+                "description": "Configure HTTP security"
+            },
+            {
+                "name": "passwordEncoder",
+                "returnType": "BCryptPasswordEncoder",
+                "parameters": [],
+                "description": "Password encoder bean"
+            },
+            {
+                "name": "authenticationManager",
+                "returnType": "AuthenticationManager",
+                "parameters": [],
+                "description": "Authentication manager bean"
+            },
+            {
+                "name": "corsConfigurationSource",
+                "returnType": "CorsConfigurationSource",
+                "parameters": [],
+                "description": "CORS configuration source"
+            }
+        ]
+    },
+    {
+        "name": "UserController",
+        "package": "com.gradlemedium207.usermanagement.controller",
+        "type": "controller",
+        "description": "REST controller providing endpoints for user management operations",
+        "dependencies": ["com.gradlemedium207.usermanagement.service.UserService", "com.gradlemedium207.usermanagement.dto.UserDTO", "com.gradlemedium207.usermanagement.dto.UserProfileDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userService",
+                "type": "UserService",
+                "description": "Service for user operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createUser",
+                "returnType": "ResponseEntity<UserDTO>",
+                "parameters": [
+                    {
+                        "name": "userDTO",
+                        "type": "UserDTO"
+                    }
+                ],
+                "description": "Create a new user"
+            },
+            {
+                "name": "updateUser",
+                "returnType": "ResponseEntity<UserDTO>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "userDTO",
+                        "type": "UserDTO"
+                    }
+                ],
+                "description": "Update an existing user"
+            },
+            {
+                "name": "getUserById",
+                "returnType": "ResponseEntity<UserDTO>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get user by ID"
+            },
+            {
+                "name": "getAllUsers",
+                "returnType": "ResponseEntity<List<UserDTO>>",
+                "parameters": [],
+                "description": "Get all users"
+            },
+            {
+                "name": "activateUser",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Activate a user account"
+            },
+            {
+                "name": "deactivateUser",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deactivate a user account"
+            },
+            {
+                "name": "deleteUser",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete a user account"
+            }
+        ]
+    },
+    {
+        "name": "AuthController",
+        "package": "com.gradlemedium207.usermanagement.controller",
+        "type": "controller",
+        "description": "REST controller providing authentication and authorization endpoints",
+        "dependencies": ["com.gradlemedium207.usermanagement.service.AuthenticationService", "com.gradlemedium207.usermanagement.service.AuthorizationService", "com.gradlemedium207.usermanagement.dto.LoginDTO", "com.gradlemedium207.usermanagement.dto.AuthTokenDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "authenticationService",
+                "type": "AuthenticationService",
+                "description": "Service for authentication operations"
+            },
+            {
+                "name": "authorizationService",
+                "type": "AuthorizationService",
+                "description": "Service for authorization operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "login",
+                "returnType": "ResponseEntity<AuthTokenDTO>",
+                "parameters": [
+                    {
+                        "name": "loginDTO",
+                        "type": "LoginDTO"
+                    }
+                ],
+                "description": "Authenticate user and return tokens"
+            },
+            {
+                "name": "refreshToken",
+                "returnType": "ResponseEntity<AuthTokenDTO>",
+                "parameters": [
+                    {
+                        "name": "refreshToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Refresh authentication token"
+            },
+            {
+                "name": "logout",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Logout user and invalidate tokens"
+            },
+            {
+                "name": "validateToken",
+                "returnType": "ResponseEntity<Boolean>",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate authentication token"
+            },
+            {
+                "name": "getCurrentUser",
+                "returnType": "ResponseEntity<UserDTO>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Get current authenticated user"
+            }
+        ]
+    },
+    {
+        "name": "RoleController",
+        "package": "com.gradlemedium207.usermanagement.controller",
+        "type": "controller",
+        "description": "REST controller for role management operations",
+        "dependencies": ["com.gradlemedium207.usermanagement.service.RoleService", "com.gradlemedium207.usermanagement.dto.RoleDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "roleService",
+                "type": "RoleService",
+                "description": "Service for role operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createRole",
+                "returnType": "ResponseEntity<RoleDTO>",
+                "parameters": [
+                    {
+                        "name": "roleDTO",
+                        "type": "RoleDTO"
+                    }
+                ],
+                "description": "Create a new role"
+            },
+            {
+                "name": "updateRole",
+                "returnType": "ResponseEntity<RoleDTO>",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleDTO",
+                        "type": "RoleDTO"
+                    }
+                ],
+                "description": "Update an existing role"
+            },
+            {
+                "name": "getRoleById",
+                "returnType": "ResponseEntity<RoleDTO>",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get role by ID"
+            },
+            {
+                "name": "getAllRoles",
+                "returnType": "ResponseEntity<List<RoleDTO>>",
+                "parameters": [],
+                "description": "Get all roles"
+            },
+            {
+                "name": "deleteRole",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete a role"
+            },
+            {
+                "name": "assignPermissionToRole",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "permissionId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Assign a permission to a role"
+            },
+            {
+                "name": "removePermissionFromRole",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "permissionId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Remove a permission from a role"
+            }
+        ]
+    }
+]

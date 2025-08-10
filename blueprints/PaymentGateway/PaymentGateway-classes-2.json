@@ -1,0 +1,292 @@
+[
+    {
+        "name": "PaymentMethodService",
+        "package": "com.gradlemedium207.paymentgateway.service",
+        "type": "service",
+        "description": "Service for managing user payment methods including secure storage, validation, and retrieval",
+        "dependencies": ["com.gradlemedium207.paymentgateway.repository.PaymentMethodRepository", "com.gradlemedium207.paymentgateway.service.EncryptionService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentMethodRepository",
+                "type": "PaymentMethodRepository",
+                "description": "Repository for payment method operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "addPaymentMethod",
+                "returnType": "PaymentMethod",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Adds a new payment method for user"
+            }
+        ]
+    },
+    {
+        "name": "PaymentAuditService",
+        "package": "com.gradlemedium207.paymentgateway.service",
+        "type": "service",
+        "description": "Service for managing payment audit logs and compliance tracking for all payment activities",
+        "dependencies": ["com.gradlemedium207.paymentgateway.repository.PaymentAuditLogRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "auditLogRepository",
+                "type": "PaymentAuditLogRepository",
+                "description": "Repository for audit log operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "logPaymentAction",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "paymentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Logs a payment-related action"
+            }
+        ]
+    },
+    {
+        "name": "StripeGatewayService",
+        "package": "com.gradlemedium207.paymentgateway.service.gateway",
+        "type": "service",
+        "description": "Stripe payment gateway integration service handling Stripe-specific API calls and webhook processing",
+        "dependencies": ["com.gradlemedium207.paymentgateway.service.PaymentGatewayService", "com.gradlemedium207.paymentgateway.service.WebhookService"],
+        "implements": ["com.gradlemedium207.paymentgateway.service.PaymentGatewayService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "stripeClient",
+                "type": "StripeClient",
+                "description": "Stripe API client"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "PaymentResponse",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "PaymentRequest"
+                    }
+                ],
+                "description": "Processes payment through Stripe"
+            }
+        ]
+    },
+    {
+        "name": "PayPalGatewayService",
+        "package": "com.gradlemedium207.paymentgateway.service.gateway",
+        "type": "service",
+        "description": "PayPal payment gateway integration service handling PayPal-specific API calls and IPN processing",
+        "dependencies": ["com.gradlemedium207.paymentgateway.service.PaymentGatewayService", "com.gradlemedium207.paymentgateway.service.WebhookService"],
+        "implements": ["com.gradlemedium207.paymentgateway.service.PaymentGatewayService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paypalClient",
+                "type": "PayPalClient",
+                "description": "PayPal API client"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "PaymentResponse",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "PaymentRequest"
+                    }
+                ],
+                "description": "Processes payment through PayPal"
+            }
+        ]
+    },
+    {
+        "name": "WebhookService",
+        "package": "com.gradlemedium207.paymentgateway.service",
+        "type": "service",
+        "description": "Service for processing webhook notifications from payment providers with signature verification and event handling",
+        "dependencies": ["com.gradlemedium207.paymentgateway.dto.WebhookPayload", "com.gradlemedium207.paymentgateway.service.PaymentService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentService",
+                "type": "PaymentService",
+                "description": "Payment service for processing webhook events"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processWebhook",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "payload",
+                        "type": "WebhookPayload"
+                    }
+                ],
+                "description": "Processes incoming webhook notification"
+            }
+        ]
+    },
+    {
+        "name": "EncryptionService",
+        "package": "com.gradlemedium207.paymentgateway.service",
+        "type": "service",
+        "description": "Service for encrypting and decrypting sensitive payment data using Vault integration for PCI compliance",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "vaultTemplate",
+                "type": "VaultTemplate",
+                "description": "Vault template for secure operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "encrypt",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "String"
+                    }
+                ],
+                "description": "Encrypts sensitive data"
+            }
+        ]
+    },
+    {
+        "name": "PaymentController",
+        "package": "com.gradlemedium207.paymentgateway.controller",
+        "type": "controller",
+        "description": "REST controller for payment processing endpoints including payment creation, status checks, and refunds",
+        "dependencies": ["com.gradlemedium207.paymentgateway.service.PaymentService", "com.gradlemedium207.paymentgateway.dto.PaymentRequest", "com.gradlemedium207.paymentgateway.dto.PaymentResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentService",
+                "type": "PaymentService",
+                "description": "Payment processing service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "ResponseEntity<PaymentResponse>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "PaymentRequest"
+                    }
+                ],
+                "description": "REST endpoint for processing payments"
+            }
+        ]
+    },
+    {
+        "name": "PaymentMethodController",
+        "package": "com.gradlemedium207.paymentgateway.controller",
+        "type": "controller",
+        "description": "REST controller for payment method management endpoints including adding, updating, and removing payment methods",
+        "dependencies": ["com.gradlemedium207.paymentgateway.service.PaymentMethodService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentMethodService",
+                "type": "PaymentMethodService",
+                "description": "Payment method management service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "addPaymentMethod",
+                "returnType": "ResponseEntity<PaymentMethod>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "REST endpoint for adding payment methods"
+            }
+        ]
+    },
+    {
+        "name": "WebhookController",
+        "package": "com.gradlemedium207.paymentgateway.controller",
+        "type": "controller",
+        "description": "REST controller for handling webhook notifications from payment providers with proper authentication and validation",
+        "dependencies": ["com.gradlemedium207.paymentgateway.service.WebhookService", "com.gradlemedium207.paymentgateway.dto.WebhookPayload"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "webhookService",
+                "type": "WebhookService",
+                "description": "Webhook processing service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleStripeWebhook",
+                "returnType": "ResponseEntity<String>",
+                "parameters": [
+                    {
+                        "name": "payload",
+                        "type": "String"
+                    }
+                ],
+                "description": "Handles Stripe webhook notifications"
+            }
+        ]
+    },
+    {
+        "name": "PaymentProcessingException",
+        "package": "com.gradlemedium207.paymentgateway.exception",
+        "type": "exception",
+        "description": "Custom exception for payment processing failures with detailed error codes and messages",
+        "dependencies": ["com.gradlemedium207.common.exception.BaseException"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.exception.BaseException",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Specific error code for the payment failure"
+            }
+        ],
+        "methods": [
+            {
+                "name": "PaymentProcessingException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message"
+            }
+        ]
+    }
+]

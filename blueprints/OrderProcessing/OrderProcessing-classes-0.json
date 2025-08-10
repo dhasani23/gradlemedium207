@@ -1,0 +1,683 @@
+[
+    {
+        "name": "Order",
+        "package": "com.gradlemedium207.orderprocessing.model",
+        "type": "model",
+        "description": "Core order entity representing a customer order with items, status, and metadata",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.userManagement.model.User", "com.gradlemedium207.orderprocessing.model.OrderItem"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Unique identifier for the order"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "Reference to the user who placed the order"
+            },
+            {
+                "name": "orderItems",
+                "type": "List<OrderItem>",
+                "description": "List of items in this order"
+            },
+            {
+                "name": "orderStatus",
+                "type": "OrderStatus",
+                "description": "Current status of the order"
+            },
+            {
+                "name": "orderType",
+                "type": "OrderType",
+                "description": "Type of order (regular, pre-order, subscription)"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total amount for the order"
+            },
+            {
+                "name": "orderDate",
+                "type": "LocalDateTime",
+                "description": "Date when the order was created"
+            },
+            {
+                "name": "shippingAddress",
+                "type": "String",
+                "description": "Shipping address for the order"
+            },
+            {
+                "name": "paymentStatus",
+                "type": "PaymentStatus",
+                "description": "Payment status of the order"
+            },
+            {
+                "name": "shippingStatus",
+                "type": "ShippingStatus",
+                "description": "Shipping status of the order"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateTotalAmount",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates the total amount of the order based on order items"
+            },
+            {
+                "name": "addOrderItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderItem",
+                        "type": "OrderItem"
+                    }
+                ],
+                "description": "Adds an order item to the order"
+            },
+            {
+                "name": "removeOrderItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderItem",
+                        "type": "OrderItem"
+                    }
+                ],
+                "description": "Removes an order item from the order"
+            },
+            {
+                "name": "updateStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Updates the order status"
+            }
+        ]
+    },
+    {
+        "name": "OrderItem",
+        "package": "com.gradlemedium207.orderprocessing.model",
+        "type": "model",
+        "description": "Represents an individual item within an order with quantity, price, and product reference",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.productcatalog.model.Product", "com.gradlemedium207.orderprocessing.model.Order"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "orderItemId",
+                "type": "Long",
+                "description": "Unique identifier for the order item"
+            },
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Reference to the parent order"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Reference to the product"
+            },
+            {
+                "name": "quantity",
+                "type": "Integer",
+                "description": "Quantity of the product ordered"
+            },
+            {
+                "name": "unitPrice",
+                "type": "BigDecimal",
+                "description": "Unit price of the product at time of order"
+            },
+            {
+                "name": "totalPrice",
+                "type": "BigDecimal",
+                "description": "Total price for this order item"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateTotalPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates total price based on quantity and unit price"
+            },
+            {
+                "name": "updateQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "newQuantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Updates the quantity and recalculates total price"
+            }
+        ]
+    },
+    {
+        "name": "ShoppingCart",
+        "package": "com.gradlemedium207.orderprocessing.model",
+        "type": "model",
+        "description": "Shopping cart entity that holds items before order creation",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.userManagement.model.User", "com.gradlemedium207.orderprocessing.model.CartItem"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "cartId",
+                "type": "Long",
+                "description": "Unique identifier for the shopping cart"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "Reference to the user who owns this cart"
+            },
+            {
+                "name": "cartItems",
+                "type": "List<CartItem>",
+                "description": "List of items in the cart"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total amount of all items in the cart"
+            },
+            {
+                "name": "lastModified",
+                "type": "LocalDateTime",
+                "description": "Last modification timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "addItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cartItem",
+                        "type": "CartItem"
+                    }
+                ],
+                "description": "Adds an item to the cart"
+            },
+            {
+                "name": "removeItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cartItem",
+                        "type": "CartItem"
+                    }
+                ],
+                "description": "Removes an item from the cart"
+            },
+            {
+                "name": "calculateTotal",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates the total amount of all items in cart"
+            },
+            {
+                "name": "clearCart",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Removes all items from the cart"
+            }
+        ]
+    },
+    {
+        "name": "CartItem",
+        "package": "com.gradlemedium207.orderprocessing.model",
+        "type": "model",
+        "description": "Individual item in a shopping cart with product reference and quantity",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.productcatalog.model.Product", "com.gradlemedium207.orderprocessing.model.ShoppingCart"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "cartItemId",
+                "type": "Long",
+                "description": "Unique identifier for the cart item"
+            },
+            {
+                "name": "cartId",
+                "type": "Long",
+                "description": "Reference to the parent shopping cart"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Reference to the product"
+            },
+            {
+                "name": "quantity",
+                "type": "Integer",
+                "description": "Quantity of the product in cart"
+            },
+            {
+                "name": "unitPrice",
+                "type": "BigDecimal",
+                "description": "Unit price of the product"
+            },
+            {
+                "name": "totalPrice",
+                "type": "BigDecimal",
+                "description": "Total price for this cart item"
+            },
+            {
+                "name": "addedDate",
+                "type": "LocalDateTime",
+                "description": "Date when item was added to cart"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateTotalPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates total price based on quantity and unit price"
+            },
+            {
+                "name": "updateQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "newQuantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Updates the quantity and recalculates total price"
+            }
+        ]
+    },
+    {
+        "name": "OrderStatus",
+        "package": "com.gradlemedium207.orderprocessing.enums",
+        "type": "enum",
+        "description": "Enumeration defining all possible order states in the order lifecycle",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "PENDING",
+                "type": "OrderStatus",
+                "description": "Order is pending approval"
+            },
+            {
+                "name": "CONFIRMED",
+                "type": "OrderStatus",
+                "description": "Order has been confirmed"
+            },
+            {
+                "name": "PROCESSING",
+                "type": "OrderStatus",
+                "description": "Order is being processed"
+            },
+            {
+                "name": "SHIPPED",
+                "type": "OrderStatus",
+                "description": "Order has been shipped"
+            },
+            {
+                "name": "DELIVERED",
+                "type": "OrderStatus",
+                "description": "Order has been delivered"
+            },
+            {
+                "name": "CANCELLED",
+                "type": "OrderStatus",
+                "description": "Order has been cancelled"
+            },
+            {
+                "name": "RETURNED",
+                "type": "OrderStatus",
+                "description": "Order has been returned"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getDisplayName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns display-friendly name for the status"
+            },
+            {
+                "name": "isTerminal",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Returns true if this is a terminal status"
+            }
+        ]
+    },
+    {
+        "name": "OrderType",
+        "package": "com.gradlemedium207.orderprocessing.enums",
+        "type": "enum",
+        "description": "Enumeration for different types of orders (regular, pre-order, subscription)",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "REGULAR",
+                "type": "OrderType",
+                "description": "Regular one-time order"
+            },
+            {
+                "name": "PRE_ORDER",
+                "type": "OrderType",
+                "description": "Pre-order for future delivery"
+            },
+            {
+                "name": "SUBSCRIPTION",
+                "type": "OrderType",
+                "description": "Recurring subscription order"
+            },
+            {
+                "name": "GIFT",
+                "type": "OrderType",
+                "description": "Gift order"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getDisplayName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns display-friendly name for the order type"
+            },
+            {
+                "name": "isRecurring",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Returns true if this is a recurring order type"
+            }
+        ]
+    },
+    {
+        "name": "PaymentStatus",
+        "package": "com.gradlemedium207.orderprocessing.enums",
+        "type": "enum",
+        "description": "Enumeration for payment status tracking",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "PENDING",
+                "type": "PaymentStatus",
+                "description": "Payment is pending"
+            },
+            {
+                "name": "PROCESSING",
+                "type": "PaymentStatus",
+                "description": "Payment is being processed"
+            },
+            {
+                "name": "COMPLETED",
+                "type": "PaymentStatus",
+                "description": "Payment has been completed"
+            },
+            {
+                "name": "FAILED",
+                "type": "PaymentStatus",
+                "description": "Payment has failed"
+            },
+            {
+                "name": "REFUNDED",
+                "type": "PaymentStatus",
+                "description": "Payment has been refunded"
+            },
+            {
+                "name": "CANCELLED",
+                "type": "PaymentStatus",
+                "description": "Payment has been cancelled"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getDisplayName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns display-friendly name for the payment status"
+            },
+            {
+                "name": "isSuccessful",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Returns true if payment was successful"
+            }
+        ]
+    },
+    {
+        "name": "ShippingStatus",
+        "package": "com.gradlemedium207.orderprocessing.enums",
+        "type": "enum",
+        "description": "Enumeration for shipping status tracking",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "NOT_SHIPPED",
+                "type": "ShippingStatus",
+                "description": "Order has not been shipped yet"
+            },
+            {
+                "name": "PREPARING",
+                "type": "ShippingStatus",
+                "description": "Order is being prepared for shipping"
+            },
+            {
+                "name": "SHIPPED",
+                "type": "ShippingStatus",
+                "description": "Order has been shipped"
+            },
+            {
+                "name": "IN_TRANSIT",
+                "type": "ShippingStatus",
+                "description": "Order is in transit"
+            },
+            {
+                "name": "OUT_FOR_DELIVERY",
+                "type": "ShippingStatus",
+                "description": "Order is out for delivery"
+            },
+            {
+                "name": "DELIVERED",
+                "type": "ShippingStatus",
+                "description": "Order has been delivered"
+            },
+            {
+                "name": "DELIVERY_FAILED",
+                "type": "ShippingStatus",
+                "description": "Delivery attempt failed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getDisplayName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns display-friendly name for the shipping status"
+            },
+            {
+                "name": "isCompleted",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Returns true if shipping is completed"
+            }
+        ]
+    },
+    {
+        "name": "OrderController",
+        "package": "com.gradlemedium207.orderprocessing.controller",
+        "type": "controller",
+        "description": "REST controller for order management operations including creation, retrieval, and status updates",
+        "dependencies": ["com.gradlemedium207.orderprocessing.service.OrderService", "com.gradlemedium207.orderprocessing.dto.OrderDto", "com.gradlemedium207.orderprocessing.dto.CreateOrderRequest"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderService",
+                "type": "OrderService",
+                "description": "Service for order operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createOrder",
+                "returnType": "ResponseEntity<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "CreateOrderRequest"
+                    }
+                ],
+                "description": "Creates a new order"
+            },
+            {
+                "name": "getOrder",
+                "returnType": "ResponseEntity<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Retrieves an order by ID"
+            },
+            {
+                "name": "updateOrderStatus",
+                "returnType": "ResponseEntity<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Updates the status of an order"
+            },
+            {
+                "name": "cancelOrder",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Cancels an order"
+            },
+            {
+                "name": "getUserOrders",
+                "returnType": "ResponseEntity<List<OrderDto>>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Retrieves all orders for a specific user"
+            }
+        ]
+    },
+    {
+        "name": "CartController",
+        "package": "com.gradlemedium207.orderprocessing.controller",
+        "type": "controller",
+        "description": "REST controller for shopping cart operations including add, remove, and update items",
+        "dependencies": ["com.gradlemedium207.orderprocessing.service.CartService", "com.gradlemedium207.orderprocessing.dto.CartDto", "com.gradlemedium207.orderprocessing.dto.AddToCartRequest"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "cartService",
+                "type": "CartService",
+                "description": "Service for cart operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "addToCart",
+                "returnType": "ResponseEntity<CartDto>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "AddToCartRequest"
+                    }
+                ],
+                "description": "Adds an item to the shopping cart"
+            },
+            {
+                "name": "removeFromCart",
+                "returnType": "ResponseEntity<CartDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Removes an item from the shopping cart"
+            },
+            {
+                "name": "updateCartItem",
+                "returnType": "ResponseEntity<CartDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Updates the quantity of an item in the cart"
+            },
+            {
+                "name": "getCart",
+                "returnType": "ResponseEntity<CartDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Retrieves the shopping cart for a user"
+            },
+            {
+                "name": "clearCart",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Clears all items from the shopping cart"
+            }
+        ]
+    }
+]

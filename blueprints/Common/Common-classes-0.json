@@ -1,0 +1,793 @@
+[
+    {
+        "name": "Status",
+        "package": "com.gradlemedium207.common.enums",
+        "type": "enum",
+        "description": "Enumeration for common status values like ACTIVE, INACTIVE, PENDING, DELETED used across different entities",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "ACTIVE",
+                "type": "Status",
+                "description": "Active status indicating the entity is currently active and operational"
+            },
+            {
+                "name": "INACTIVE",
+                "type": "Status",
+                "description": "Inactive status indicating the entity is temporarily inactive but not deleted"
+            },
+            {
+                "name": "PENDING",
+                "type": "Status",
+                "description": "Pending status indicating the entity is awaiting approval or processing"
+            },
+            {
+                "name": "DELETED",
+                "type": "Status",
+                "description": "Deleted status indicating the entity has been soft-deleted"
+            }
+        ],
+        "methods": [
+            {
+                "name": "values",
+                "returnType": "Status[]",
+                "parameters": [],
+                "description": "Returns an array of all enum constants"
+            },
+            {
+                "name": "valueOf",
+                "returnType": "Status",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns the enum constant with the specified name"
+            }
+        ]
+    },
+    {
+        "name": "Priority",
+        "package": "com.gradlemedium207.common.enums",
+        "type": "enum",
+        "description": "Enumeration for priority levels like HIGH, MEDIUM, LOW used for task prioritization and processing",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "HIGH",
+                "type": "Priority",
+                "description": "High priority level for urgent tasks or critical operations"
+            },
+            {
+                "name": "MEDIUM",
+                "type": "Priority",
+                "description": "Medium priority level for normal business operations"
+            },
+            {
+                "name": "LOW",
+                "type": "Priority",
+                "description": "Low priority level for non-critical or background tasks"
+            }
+        ],
+        "methods": [
+            {
+                "name": "values",
+                "returnType": "Priority[]",
+                "parameters": [],
+                "description": "Returns an array of all enum constants"
+            },
+            {
+                "name": "valueOf",
+                "returnType": "Priority",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns the enum constant with the specified name"
+            }
+        ]
+    },
+    {
+        "name": "SortOrder",
+        "package": "com.gradlemedium207.common.enums",
+        "type": "enum",
+        "description": "Enumeration for sorting order values ASC and DESC used in data retrieval and pagination",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "ASC",
+                "type": "SortOrder",
+                "description": "Ascending sort order from lowest to highest values"
+            },
+            {
+                "name": "DESC",
+                "type": "SortOrder",
+                "description": "Descending sort order from highest to lowest values"
+            }
+        ],
+        "methods": [
+            {
+                "name": "values",
+                "returnType": "SortOrder[]",
+                "parameters": [],
+                "description": "Returns an array of all enum constants"
+            },
+            {
+                "name": "valueOf",
+                "returnType": "SortOrder",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns the enum constant with the specified name"
+            }
+        ]
+    },
+    {
+        "name": "CommonConstants",
+        "package": "com.gradlemedium207.common.constants",
+        "type": "constants",
+        "description": "Central repository for all application-wide constants including status codes, default values, configuration keys, and system-wide enumerations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "DEFAULT_PAGE_SIZE",
+                "type": "int",
+                "description": "Default page size for paginated queries"
+            },
+            {
+                "name": "MAX_PAGE_SIZE",
+                "type": "int",
+                "description": "Maximum allowed page size for paginated queries"
+            },
+            {
+                "name": "DEFAULT_SORT_FIELD",
+                "type": "String",
+                "description": "Default field name for sorting operations"
+            },
+            {
+                "name": "DATE_TIME_FORMAT",
+                "type": "String",
+                "description": "Standard date-time format used throughout the application"
+            },
+            {
+                "name": "DATE_FORMAT",
+                "type": "String",
+                "description": "Standard date format used throughout the application"
+            },
+            {
+                "name": "SUCCESS_MESSAGE",
+                "type": "String",
+                "description": "Generic success message for API responses"
+            },
+            {
+                "name": "DEFAULT_ENCODING",
+                "type": "String",
+                "description": "Default character encoding used in the application"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "ErrorConstants",
+        "package": "com.gradlemedium207.common.constants",
+        "type": "constants",
+        "description": "Constants class containing all error codes, error messages, and exception-related constants used across the application",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "VALIDATION_ERROR",
+                "type": "String",
+                "description": "Error code for validation failures"
+            },
+            {
+                "name": "BUSINESS_ERROR",
+                "type": "String",
+                "description": "Error code for business logic violations"
+            },
+            {
+                "name": "RESOURCE_NOT_FOUND",
+                "type": "String",
+                "description": "Error code for resource not found scenarios"
+            },
+            {
+                "name": "INTERNAL_SERVER_ERROR",
+                "type": "String",
+                "description": "Error code for internal server errors"
+            },
+            {
+                "name": "INVALID_REQUEST",
+                "type": "String",
+                "description": "Error code for invalid request format or data"
+            },
+            {
+                "name": "UNAUTHORIZED_ACCESS",
+                "type": "String",
+                "description": "Error code for unauthorized access attempts"
+            },
+            {
+                "name": "DUPLICATE_RESOURCE",
+                "type": "String",
+                "description": "Error code for attempts to create duplicate resources"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "BaseEntity",
+        "package": "com.gradlemedium207.common.entity",
+        "type": "model",
+        "description": "Base entity class that provides common fields like id, createdDate, updatedDate, and version for all entities in the system",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier for the entity"
+            },
+            {
+                "name": "createdDate",
+                "type": "Date",
+                "description": "Timestamp when the entity was created"
+            },
+            {
+                "name": "updatedDate",
+                "type": "Date",
+                "description": "Timestamp when the entity was last updated"
+            },
+            {
+                "name": "version",
+                "type": "Long",
+                "description": "Version number for optimistic locking"
+            },
+            {
+                "name": "createdBy",
+                "type": "String",
+                "description": "Username or identifier of who created the entity"
+            },
+            {
+                "name": "updatedBy",
+                "type": "String",
+                "description": "Username or identifier of who last updated the entity"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the entity ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets the entity ID"
+            },
+            {
+                "name": "getCreatedDate",
+                "returnType": "Date",
+                "parameters": [],
+                "description": "Gets the creation date"
+            },
+            {
+                "name": "setCreatedDate",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "createdDate",
+                        "type": "Date"
+                    }
+                ],
+                "description": "Sets the creation date"
+            },
+            {
+                "name": "getUpdatedDate",
+                "returnType": "Date",
+                "parameters": [],
+                "description": "Gets the last update date"
+            },
+            {
+                "name": "setUpdatedDate",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "updatedDate",
+                        "type": "Date"
+                    }
+                ],
+                "description": "Sets the last update date"
+            },
+            {
+                "name": "getVersion",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the version for optimistic locking"
+            },
+            {
+                "name": "setVersion",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "version",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets the version for optimistic locking"
+            },
+            {
+                "name": "getCreatedBy",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the creator username"
+            },
+            {
+                "name": "setCreatedBy",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "createdBy",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the creator username"
+            },
+            {
+                "name": "getUpdatedBy",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the updater username"
+            },
+            {
+                "name": "setUpdatedBy",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "updatedBy",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the updater username"
+            }
+        ]
+    },
+    {
+        "name": "ApiResponse",
+        "package": "com.gradlemedium207.common.dto",
+        "type": "dto",
+        "description": "Generic API response wrapper that provides consistent response structure across all REST endpoints with success status, message, and data payload",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "success",
+                "type": "boolean",
+                "description": "Boolean flag indicating if the operation was successful"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Human-readable message describing the operation result"
+            },
+            {
+                "name": "data",
+                "type": "T",
+                "description": "Generic data payload containing the actual response data"
+            },
+            {
+                "name": "timestamp",
+                "type": "Long",
+                "description": "Timestamp when the response was generated"
+            }
+        ],
+        "methods": [
+            {
+                "name": "success",
+                "returnType": "ApiResponse<T>",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "T"
+                    }
+                ],
+                "description": "Creates a successful API response with data"
+            },
+            {
+                "name": "success",
+                "returnType": "ApiResponse<T>",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "T"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates a successful API response with data and message"
+            },
+            {
+                "name": "error",
+                "returnType": "ApiResponse<T>",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates an error API response with message"
+            },
+            {
+                "name": "isSuccess",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Returns whether the response indicates success"
+            },
+            {
+                "name": "getMessage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the response message"
+            },
+            {
+                "name": "setMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the response message"
+            },
+            {
+                "name": "getData",
+                "returnType": "T",
+                "parameters": [],
+                "description": "Gets the response data"
+            },
+            {
+                "name": "setData",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "T"
+                    }
+                ],
+                "description": "Sets the response data"
+            },
+            {
+                "name": "getTimestamp",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the response timestamp"
+            },
+            {
+                "name": "setTimestamp",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "timestamp",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets the response timestamp"
+            }
+        ]
+    },
+    {
+        "name": "ErrorResponse",
+        "package": "com.gradlemedium207.common.dto",
+        "type": "dto",
+        "description": "Standardized error response DTO that contains error code, message, timestamp, and field-specific validation errors",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Unique error code identifying the type of error"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Human-readable error message"
+            },
+            {
+                "name": "timestamp",
+                "type": "Long",
+                "description": "Timestamp when the error occurred"
+            },
+            {
+                "name": "path",
+                "type": "String",
+                "description": "Request path where the error occurred"
+            },
+            {
+                "name": "validationErrors",
+                "type": "Map<String, String>",
+                "description": "Map of field names to validation error messages"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getErrorCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the error code"
+            },
+            {
+                "name": "setErrorCode",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the error code"
+            },
+            {
+                "name": "getMessage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the error message"
+            },
+            {
+                "name": "setMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the error message"
+            },
+            {
+                "name": "getTimestamp",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the error timestamp"
+            },
+            {
+                "name": "setTimestamp",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "timestamp",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets the error timestamp"
+            },
+            {
+                "name": "getPath",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the request path"
+            },
+            {
+                "name": "setPath",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the request path"
+            },
+            {
+                "name": "getValidationErrors",
+                "returnType": "Map<String, String>",
+                "parameters": [],
+                "description": "Gets the validation errors map"
+            },
+            {
+                "name": "setValidationErrors",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "validationErrors",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Sets the validation errors map"
+            }
+        ]
+    },
+    {
+        "name": "PagedResponse",
+        "package": "com.gradlemedium207.common.dto",
+        "type": "dto",
+        "description": "Generic paginated response wrapper that includes page metadata like total pages, current page, page size, and total elements along with the data",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "content",
+                "type": "List<T>",
+                "description": "List of data items for the current page"
+            },
+            {
+                "name": "totalElements",
+                "type": "long",
+                "description": "Total number of elements across all pages"
+            },
+            {
+                "name": "totalPages",
+                "type": "int",
+                "description": "Total number of pages"
+            },
+            {
+                "name": "currentPage",
+                "type": "int",
+                "description": "Current page number (0-based)"
+            },
+            {
+                "name": "pageSize",
+                "type": "int",
+                "description": "Number of elements per page"
+            },
+            {
+                "name": "hasNext",
+                "type": "boolean",
+                "description": "Indicates if there is a next page"
+            },
+            {
+                "name": "hasPrevious",
+                "type": "boolean",
+                "description": "Indicates if there is a previous page"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getContent",
+                "returnType": "List<T>",
+                "parameters": [],
+                "description": "Gets the list of content items"
+            },
+            {
+                "name": "setContent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "content",
+                        "type": "List<T>"
+                    }
+                ],
+                "description": "Sets the list of content items"
+            },
+            {
+                "name": "getTotalElements",
+                "returnType": "long",
+                "parameters": [],
+                "description": "Gets the total number of elements"
+            },
+            {
+                "name": "setTotalElements",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "totalElements",
+                        "type": "long"
+                    }
+                ],
+                "description": "Sets the total number of elements"
+            },
+            {
+                "name": "getTotalPages",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Gets the total number of pages"
+            },
+            {
+                "name": "setTotalPages",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "totalPages",
+                        "type": "int"
+                    }
+                ],
+                "description": "Sets the total number of pages"
+            },
+            {
+                "name": "getCurrentPage",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Gets the current page number"
+            },
+            {
+                "name": "setCurrentPage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "currentPage",
+                        "type": "int"
+                    }
+                ],
+                "description": "Sets the current page number"
+            },
+            {
+                "name": "getPageSize",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Gets the page size"
+            },
+            {
+                "name": "setPageSize",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "pageSize",
+                        "type": "int"
+                    }
+                ],
+                "description": "Sets the page size"
+            },
+            {
+                "name": "isHasNext",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if there is a next page"
+            },
+            {
+                "name": "setHasNext",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "hasNext",
+                        "type": "boolean"
+                    }
+                ],
+                "description": "Sets whether there is a next page"
+            },
+            {
+                "name": "isHasPrevious",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if there is a previous page"
+            },
+            {
+                "name": "setHasPrevious",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "hasPrevious",
+                        "type": "boolean"
+                    }
+                ],
+                "description": "Sets whether there is a previous page"
+            }
+        ]
+    }
+]

@@ -1,0 +1,392 @@
+{
+    "module": "UserManagement",
+    "description": "Handles all user-related operations including user registration, authentication, authorization, profile management, and role-based access control. This module manages user entities, authentication tokens, password encryption and validation, user profile updates, account activation/deactivation, and role management. It provides REST endpoints for user operations, implements JWT-based authentication, manages user sessions, and handles password reset functionality. The module also includes user preference management and audit logging for user activities.",
+    "file_count": 35,
+    "module_path": "user-management",
+    "internal_dependencies": ["Common"],
+    "external_dependencies": {
+        "spring-boot-starter-data-jpa": "1.5.22.RELEASE",
+        "spring-boot-starter-security": "1.5.22.RELEASE",
+        "spring-security-jwt": "1.0.9.RELEASE",
+        "bcrypt": "0.4",
+        "hibernate-validator": "5.3.6.Final"
+    },
+    "classes": [
+        {
+            "name": "User",
+            "package": "com.gradlemedium207.usermanagement.model",
+            "type": "entity",
+            "description": "Core user entity representing a user in the system with authentication and profile information",
+            "dependencies": ["com.gradlemedium207.common.BaseEntity"],
+            "implements": [],
+            "extends": "com.gradlemedium207.common.BaseEntity"
+        },
+        {
+            "name": "Role",
+            "package": "com.gradlemedium207.usermanagement.model",
+            "type": "entity",
+            "description": "Role entity representing user roles and permissions in the system",
+            "dependencies": ["com.gradlemedium207.common.BaseEntity"],
+            "implements": [],
+            "extends": "com.gradlemedium207.common.BaseEntity"
+        },
+        {
+            "name": "Permission",
+            "package": "com.gradlemedium207.usermanagement.model",
+            "type": "entity",
+            "description": "Permission entity representing specific permissions that can be assigned to roles",
+            "dependencies": ["com.gradlemedium207.common.BaseEntity"],
+            "implements": [],
+            "extends": "com.gradlemedium207.common.BaseEntity"
+        },
+        {
+            "name": "UserProfile",
+            "package": "com.gradlemedium207.usermanagement.model",
+            "type": "entity",
+            "description": "User profile entity containing detailed user profile information and preferences",
+            "dependencies": ["com.gradlemedium207.common.BaseEntity", "com.gradlemedium207.usermanagement.model.User"],
+            "implements": [],
+            "extends": "com.gradlemedium207.common.BaseEntity"
+        },
+        {
+            "name": "AuthenticationToken",
+            "package": "com.gradlemedium207.usermanagement.model",
+            "type": "entity",
+            "description": "Entity representing JWT authentication tokens for user sessions",
+            "dependencies": ["com.gradlemedium207.common.BaseEntity", "com.gradlemedium207.usermanagement.model.User"],
+            "implements": [],
+            "extends": "com.gradlemedium207.common.BaseEntity"
+        },
+        {
+            "name": "PasswordResetToken",
+            "package": "com.gradlemedium207.usermanagement.model",
+            "type": "entity",
+            "description": "Entity representing password reset tokens for secure password recovery",
+            "dependencies": ["com.gradlemedium207.common.BaseEntity", "com.gradlemedium207.usermanagement.model.User"],
+            "implements": [],
+            "extends": "com.gradlemedium207.common.BaseEntity"
+        },
+        {
+            "name": "UserSession",
+            "package": "com.gradlemedium207.usermanagement.model",
+            "type": "entity",
+            "description": "Entity representing active user sessions and session management",
+            "dependencies": ["com.gradlemedium207.common.BaseEntity", "com.gradlemedium207.usermanagement.model.User"],
+            "implements": [],
+            "extends": "com.gradlemedium207.common.BaseEntity"
+        },
+        {
+            "name": "AuditLog",
+            "package": "com.gradlemedium207.usermanagement.model",
+            "type": "entity",
+            "description": "Entity for logging user activities and audit trails",
+            "dependencies": ["com.gradlemedium207.common.BaseEntity", "com.gradlemedium207.usermanagement.model.User"],
+            "implements": [],
+            "extends": "com.gradlemedium207.common.BaseEntity"
+        },
+        {
+            "name": "UserRepository",
+            "package": "com.gradlemedium207.usermanagement.repository",
+            "type": "repository",
+            "description": "Repository interface for User entity data access operations",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.User"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository<User, Long>"
+        },
+        {
+            "name": "RoleRepository",
+            "package": "com.gradlemedium207.usermanagement.repository",
+            "type": "repository",
+            "description": "Repository interface for Role entity data access operations",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.Role"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository<Role, Long>"
+        },
+        {
+            "name": "PermissionRepository",
+            "package": "com.gradlemedium207.usermanagement.repository",
+            "type": "repository",
+            "description": "Repository interface for Permission entity data access operations",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.Permission"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository<Permission, Long>"
+        },
+        {
+            "name": "UserProfileRepository",
+            "package": "com.gradlemedium207.usermanagement.repository",
+            "type": "repository",
+            "description": "Repository interface for UserProfile entity data access operations",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.UserProfile"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository<UserProfile, Long>"
+        },
+        {
+            "name": "AuthenticationTokenRepository",
+            "package": "com.gradlemedium207.usermanagement.repository",
+            "type": "repository",
+            "description": "Repository interface for AuthenticationToken entity data access operations",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.AuthenticationToken"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository<AuthenticationToken, Long>"
+        },
+        {
+            "name": "PasswordResetTokenRepository",
+            "package": "com.gradlemedium207.usermanagement.repository",
+            "type": "repository",
+            "description": "Repository interface for PasswordResetToken entity data access operations",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.PasswordResetToken"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository<PasswordResetToken, Long>"
+        },
+        {
+            "name": "UserSessionRepository",
+            "package": "com.gradlemedium207.usermanagement.repository",
+            "type": "repository",
+            "description": "Repository interface for UserSession entity data access operations",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.UserSession"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository<UserSession, Long>"
+        },
+        {
+            "name": "AuditLogRepository",
+            "package": "com.gradlemedium207.usermanagement.repository",
+            "type": "repository",
+            "description": "Repository interface for AuditLog entity data access operations",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.AuditLog"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository<AuditLog, Long>"
+        },
+        {
+            "name": "UserService",
+            "package": "com.gradlemedium207.usermanagement.service",
+            "type": "service",
+            "description": "Core service for user management operations including user creation, updates, and profile management",
+            "dependencies": ["com.gradlemedium207.usermanagement.repository.UserRepository", "com.gradlemedium207.usermanagement.repository.UserProfileRepository", "com.gradlemedium207.usermanagement.service.PasswordService", "com.gradlemedium207.usermanagement.service.AuditLogService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuthenticationService",
+            "package": "com.gradlemedium207.usermanagement.service",
+            "type": "service",
+            "description": "Service handling user authentication, JWT token generation and validation",
+            "dependencies": ["com.gradlemedium207.usermanagement.repository.UserRepository", "com.gradlemedium207.usermanagement.repository.AuthenticationTokenRepository", "com.gradlemedium207.usermanagement.service.JwtTokenService", "com.gradlemedium207.usermanagement.service.PasswordService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuthorizationService",
+            "package": "com.gradlemedium207.usermanagement.service",
+            "type": "service",
+            "description": "Service managing user authorization and role-based access control",
+            "dependencies": ["com.gradlemedium207.usermanagement.repository.RoleRepository", "com.gradlemedium207.usermanagement.repository.PermissionRepository", "com.gradlemedium207.usermanagement.repository.UserRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "RoleService",
+            "package": "com.gradlemedium207.usermanagement.service",
+            "type": "service",
+            "description": "Service for managing user roles and role assignments",
+            "dependencies": ["com.gradlemedium207.usermanagement.repository.RoleRepository", "com.gradlemedium207.usermanagement.repository.PermissionRepository", "com.gradlemedium207.usermanagement.service.AuditLogService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PasswordService",
+            "package": "com.gradlemedium207.usermanagement.service",
+            "type": "service",
+            "description": "Service handling password encryption, validation, and reset functionality",
+            "dependencies": ["com.gradlemedium207.usermanagement.repository.PasswordResetTokenRepository", "com.gradlemedium207.usermanagement.repository.UserRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JwtTokenService",
+            "package": "com.gradlemedium207.usermanagement.service",
+            "type": "service",
+            "description": "Service for JWT token generation, validation, and management",
+            "dependencies": ["com.gradlemedium207.usermanagement.repository.AuthenticationTokenRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserSessionService",
+            "package": "com.gradlemedium207.usermanagement.service",
+            "type": "service",
+            "description": "Service managing user sessions and session lifecycle",
+            "dependencies": ["com.gradlemedium207.usermanagement.repository.UserSessionRepository", "com.gradlemedium207.usermanagement.service.AuditLogService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuditLogService",
+            "package": "com.gradlemedium207.usermanagement.service",
+            "type": "service",
+            "description": "Service for logging user activities and maintaining audit trails",
+            "dependencies": ["com.gradlemedium207.usermanagement.repository.AuditLogRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserController",
+            "package": "com.gradlemedium207.usermanagement.controller",
+            "type": "controller",
+            "description": "REST controller providing endpoints for user management operations",
+            "dependencies": ["com.gradlemedium207.usermanagement.service.UserService", "com.gradlemedium207.usermanagement.dto.UserDTO", "com.gradlemedium207.usermanagement.dto.UserProfileDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuthController",
+            "package": "com.gradlemedium207.usermanagement.controller",
+            "type": "controller",
+            "description": "REST controller providing authentication and authorization endpoints",
+            "dependencies": ["com.gradlemedium207.usermanagement.service.AuthenticationService", "com.gradlemedium207.usermanagement.service.AuthorizationService", "com.gradlemedium207.usermanagement.dto.LoginDTO", "com.gradlemedium207.usermanagement.dto.AuthTokenDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "RoleController",
+            "package": "com.gradlemedium207.usermanagement.controller",
+            "type": "controller",
+            "description": "REST controller for role management operations",
+            "dependencies": ["com.gradlemedium207.usermanagement.service.RoleService", "com.gradlemedium207.usermanagement.dto.RoleDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserDTO",
+            "package": "com.gradlemedium207.usermanagement.dto",
+            "type": "dto",
+            "description": "Data transfer object for user information",
+            "dependencies": ["com.gradlemedium207.common.BaseDTO"],
+            "implements": [],
+            "extends": "com.gradlemedium207.common.BaseDTO"
+        },
+        {
+            "name": "UserProfileDTO",
+            "package": "com.gradlemedium207.usermanagement.dto",
+            "type": "dto",
+            "description": "Data transfer object for user profile information",
+            "dependencies": ["com.gradlemedium207.common.BaseDTO"],
+            "implements": [],
+            "extends": "com.gradlemedium207.common.BaseDTO"
+        },
+        {
+            "name": "LoginDTO",
+            "package": "com.gradlemedium207.usermanagement.dto",
+            "type": "dto",
+            "description": "Data transfer object for user login credentials",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuthTokenDTO",
+            "package": "com.gradlemedium207.usermanagement.dto",
+            "type": "dto",
+            "description": "Data transfer object for authentication tokens",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "RoleDTO",
+            "package": "com.gradlemedium207.usermanagement.dto",
+            "type": "dto",
+            "description": "Data transfer object for role information",
+            "dependencies": ["com.gradlemedium207.common.BaseDTO"],
+            "implements": [],
+            "extends": "com.gradlemedium207.common.BaseDTO"
+        },
+        {
+            "name": "SecurityConfig",
+            "package": "com.gradlemedium207.usermanagement.config",
+            "type": "configuration",
+            "description": "Spring Security configuration for authentication and authorization",
+            "dependencies": ["com.gradlemedium207.usermanagement.service.AuthenticationService", "com.gradlemedium207.usermanagement.security.JwtAuthenticationFilter"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JwtAuthenticationFilter",
+            "package": "com.gradlemedium207.usermanagement.security",
+            "type": "filter",
+            "description": "Filter for JWT token validation and authentication",
+            "dependencies": ["com.gradlemedium207.usermanagement.service.JwtTokenService", "com.gradlemedium207.usermanagement.service.UserService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomUserDetails",
+            "package": "com.gradlemedium207.usermanagement.security",
+            "type": "security",
+            "description": "Custom user details implementation for Spring Security",
+            "dependencies": ["com.gradlemedium207.usermanagement.model.User", "org.springframework.security.core.userdetails.UserDetails"],
+            "implements": ["org.springframework.security.core.userdetails.UserDetails"],
+            "extends": ""
+        },
+        {
+            "name": "UserDetailsServiceImpl",
+            "package": "com.gradlemedium207.usermanagement.security",
+            "type": "service",
+            "description": "Implementation of UserDetailsService for Spring Security integration",
+            "dependencies": ["com.gradlemedium207.usermanagement.repository.UserRepository", "com.gradlemedium207.usermanagement.security.CustomUserDetails", "org.springframework.security.core.userdetails.UserDetailsService"],
+            "implements": ["org.springframework.security.core.userdetails.UserDetailsService"],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "user-management/build.gradle",
+            "description": "Gradle build configuration for the UserManagement module"
+        },
+        {
+            "path": "user-management/src/main/resources/application-usermanagement.yml",
+            "description": "Configuration properties specific to UserManagement module"
+        },
+        {
+            "path": "user-management/src/main/resources/data.sql",
+            "description": "Initial data setup for roles and permissions"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium207.usermanagement.model.User",
+        "com.gradlemedium207.usermanagement.model.Role",
+        "com.gradlemedium207.usermanagement.model.Permission",
+        "com.gradlemedium207.usermanagement.model.UserProfile",
+        "com.gradlemedium207.usermanagement.model.AuthenticationToken",
+        "com.gradlemedium207.usermanagement.model.PasswordResetToken",
+        "com.gradlemedium207.usermanagement.model.UserSession",
+        "com.gradlemedium207.usermanagement.model.AuditLog",
+        "com.gradlemedium207.usermanagement.repository.UserRepository",
+        "com.gradlemedium207.usermanagement.repository.RoleRepository",
+        "com.gradlemedium207.usermanagement.repository.PermissionRepository",
+        "com.gradlemedium207.usermanagement.repository.UserProfileRepository",
+        "com.gradlemedium207.usermanagement.repository.AuthenticationTokenRepository",
+        "com.gradlemedium207.usermanagement.repository.PasswordResetTokenRepository",
+        "com.gradlemedium207.usermanagement.repository.UserSessionRepository",
+        "com.gradlemedium207.usermanagement.repository.AuditLogRepository",
+        "com.gradlemedium207.usermanagement.dto.UserDTO",
+        "com.gradlemedium207.usermanagement.dto.UserProfileDTO",
+        "com.gradlemedium207.usermanagement.dto.LoginDTO",
+        "com.gradlemedium207.usermanagement.dto.AuthTokenDTO",
+        "com.gradlemedium207.usermanagement.dto.RoleDTO",
+        "com.gradlemedium207.usermanagement.service.PasswordService",
+        "com.gradlemedium207.usermanagement.service.JwtTokenService",
+        "com.gradlemedium207.usermanagement.service.AuditLogService",
+        "com.gradlemedium207.usermanagement.service.UserService",
+        "com.gradlemedium207.usermanagement.service.AuthenticationService",
+        "com.gradlemedium207.usermanagement.service.AuthorizationService",
+        "com.gradlemedium207.usermanagement.service.RoleService",
+        "com.gradlemedium207.usermanagement.service.UserSessionService",
+        "com.gradlemedium207.usermanagement.security.CustomUserDetails",
+        "com.gradlemedium207.usermanagement.security.UserDetailsServiceImpl",
+        "com.gradlemedium207.usermanagement.security.JwtAuthenticationFilter",
+        "com.gradlemedium207.usermanagement.config.SecurityConfig",
+        "com.gradlemedium207.usermanagement.controller.UserController",
+        "com.gradlemedium207.usermanagement.controller.AuthController",
+        "com.gradlemedium207.usermanagement.controller.RoleController"
+    ]
+}

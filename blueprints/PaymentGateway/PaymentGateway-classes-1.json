@@ -1,0 +1,241 @@
+[
+    {
+        "name": "PaymentResponse",
+        "package": "com.gradlemedium207.paymentgateway.dto",
+        "type": "dto",
+        "description": "Data transfer object for payment processing responses with transaction details and status",
+        "dependencies": ["com.gradlemedium207.paymentgateway.enums.PaymentStatus"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentId",
+                "type": "Long",
+                "description": "Payment ID"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPaymentId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the payment ID"
+            }
+        ]
+    },
+    {
+        "name": "RefundRequest",
+        "package": "com.gradlemedium207.paymentgateway.dto",
+        "type": "dto",
+        "description": "Data transfer object for refund requests with amount, reason, and transaction reference",
+        "dependencies": ["com.gradlemedium207.paymentgateway.enums.CurrencyType"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentId",
+                "type": "Long",
+                "description": "Payment ID to refund"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPaymentId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Returns the payment ID"
+            }
+        ]
+    },
+    {
+        "name": "WebhookPayload",
+        "package": "com.gradlemedium207.paymentgateway.dto",
+        "type": "dto",
+        "description": "Data transfer object for processing webhook notifications from payment providers",
+        "dependencies": ["com.gradlemedium207.paymentgateway.enums.PaymentGatewayType"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "gatewayType",
+                "type": "PaymentGatewayType",
+                "description": "Gateway that sent the webhook"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getGatewayType",
+                "returnType": "PaymentGatewayType",
+                "parameters": [],
+                "description": "Returns the gateway type"
+            }
+        ]
+    },
+    {
+        "name": "PaymentRepository",
+        "package": "com.gradlemedium207.paymentgateway.repository",
+        "type": "repository",
+        "description": "Repository interface for Payment entity operations with custom queries for payment history and analytics",
+        "dependencies": ["com.gradlemedium207.paymentgateway.model.Payment"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByOrderId",
+                "returnType": "List<Payment>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds payments by order ID"
+            }
+        ]
+    },
+    {
+        "name": "PaymentMethodRepository",
+        "package": "com.gradlemedium207.paymentgateway.repository",
+        "type": "repository",
+        "description": "Repository interface for PaymentMethod entity operations with user-specific payment method queries",
+        "dependencies": ["com.gradlemedium207.paymentgateway.model.PaymentMethod"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserIdAndIsActiveTrue",
+                "returnType": "List<PaymentMethod>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds active payment methods for a user"
+            }
+        ]
+    },
+    {
+        "name": "PaymentTransactionRepository",
+        "package": "com.gradlemedium207.paymentgateway.repository",
+        "type": "repository",
+        "description": "Repository interface for PaymentTransaction entity operations with transaction history and reconciliation queries",
+        "dependencies": ["com.gradlemedium207.paymentgateway.model.PaymentTransaction"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByPaymentId",
+                "returnType": "List<PaymentTransaction>",
+                "parameters": [
+                    {
+                        "name": "paymentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds transactions for a payment"
+            }
+        ]
+    },
+    {
+        "name": "PaymentAuditLogRepository",
+        "package": "com.gradlemedium207.paymentgateway.repository",
+        "type": "repository",
+        "description": "Repository interface for PaymentAuditLog entity operations with audit trail and compliance queries",
+        "dependencies": ["com.gradlemedium207.paymentgateway.model.PaymentAuditLog"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByPaymentId",
+                "returnType": "List<PaymentAuditLog>",
+                "parameters": [
+                    {
+                        "name": "paymentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds audit logs for a payment"
+            }
+        ]
+    },
+    {
+        "name": "PaymentGatewayConfigRepository",
+        "package": "com.gradlemedium207.paymentgateway.repository",
+        "type": "repository",
+        "description": "Repository interface for PaymentGatewayConfig entity operations for gateway configuration management",
+        "dependencies": ["com.gradlemedium207.paymentgateway.model.PaymentGatewayConfig"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByGatewayTypeAndIsActiveTrue",
+                "returnType": "Optional<PaymentGatewayConfig>",
+                "parameters": [
+                    {
+                        "name": "gatewayType",
+                        "type": "PaymentGatewayType"
+                    }
+                ],
+                "description": "Finds active configuration for a gateway"
+            }
+        ]
+    },
+    {
+        "name": "PaymentGatewayService",
+        "package": "com.gradlemedium207.paymentgateway.service",
+        "type": "interface",
+        "description": "Core service interface for payment processing operations including authorization, capture, and refunds",
+        "dependencies": ["com.gradlemedium207.paymentgateway.dto.PaymentRequest", "com.gradlemedium207.paymentgateway.dto.PaymentResponse", "com.gradlemedium207.paymentgateway.dto.RefundRequest"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "PaymentResponse",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "PaymentRequest"
+                    }
+                ],
+                "description": "Processes a payment request"
+            }
+        ]
+    },
+    {
+        "name": "PaymentService",
+        "package": "com.gradlemedium207.paymentgateway.service",
+        "type": "service",
+        "description": "Main service implementation for payment processing orchestration and business logic",
+        "dependencies": ["com.gradlemedium207.paymentgateway.service.PaymentGatewayService", "com.gradlemedium207.paymentgateway.repository.PaymentRepository", "com.gradlemedium207.paymentgateway.service.PaymentAuditService"],
+        "implements": ["com.gradlemedium207.paymentgateway.service.PaymentGatewayService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentRepository",
+                "type": "PaymentRepository",
+                "description": "Repository for payment operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "PaymentResponse",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "PaymentRequest"
+                    }
+                ],
+                "description": "Orchestrates payment processing with appropriate gateway"
+            }
+        ]
+    }
+]

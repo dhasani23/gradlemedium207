@@ -1,0 +1,831 @@
+[
+    {
+        "name": "BaseException",
+        "package": "com.gradlemedium207.common.exception",
+        "type": "exception",
+        "description": "Base exception class that provides common exception functionality and error code handling for all custom exceptions in the system",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Error code identifying the specific type of exception"
+            },
+            {
+                "name": "userMessage",
+                "type": "String",
+                "description": "User-friendly error message"
+            }
+        ],
+        "methods": [
+            {
+                "name": "BaseException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message"
+            },
+            {
+                "name": "BaseException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message and code"
+            },
+            {
+                "name": "BaseException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with error message and cause"
+            },
+            {
+                "name": "getErrorCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the error code"
+            },
+            {
+                "name": "setErrorCode",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the error code"
+            },
+            {
+                "name": "getUserMessage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the user-friendly message"
+            },
+            {
+                "name": "setUserMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userMessage",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the user-friendly message"
+            }
+        ]
+    },
+    {
+        "name": "BusinessException",
+        "package": "com.gradlemedium207.common.exception",
+        "type": "exception",
+        "description": "Business logic exception that represents errors in business rules validation and processing",
+        "dependencies": ["com.gradlemedium207.common.exception.BaseException"],
+        "implements": [],
+        "extends": "BaseException",
+        "fields": [],
+        "methods": [
+            {
+                "name": "BusinessException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message"
+            },
+            {
+                "name": "BusinessException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message and code"
+            }
+        ]
+    },
+    {
+        "name": "ValidationException",
+        "package": "com.gradlemedium207.common.exception",
+        "type": "exception",
+        "description": "Exception for data validation failures with support for field-level error messages",
+        "dependencies": ["com.gradlemedium207.common.exception.BaseException"],
+        "implements": [],
+        "extends": "BaseException",
+        "fields": [
+            {
+                "name": "fieldErrors",
+                "type": "Map<String, String>",
+                "description": "Map of field names to their validation error messages"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ValidationException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message"
+            },
+            {
+                "name": "ValidationException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "fieldErrors",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Constructor with error message and field errors"
+            },
+            {
+                "name": "getFieldErrors",
+                "returnType": "Map<String, String>",
+                "parameters": [],
+                "description": "Gets the field validation errors"
+            },
+            {
+                "name": "setFieldErrors",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "fieldErrors",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Sets the field validation errors"
+            }
+        ]
+    },
+    {
+        "name": "ResourceNotFoundException",
+        "package": "com.gradlemedium207.common.exception",
+        "type": "exception",
+        "description": "Exception thrown when a requested resource is not found in the system",
+        "dependencies": ["com.gradlemedium207.common.exception.BaseException"],
+        "implements": [],
+        "extends": "BaseException",
+        "fields": [
+            {
+                "name": "resourceType",
+                "type": "String",
+                "description": "Type of resource that was not found"
+            },
+            {
+                "name": "resourceId",
+                "type": "String",
+                "description": "Identifier of the resource that was not found"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ResourceNotFoundException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "resourceType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "resourceId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with resource type and ID"
+            },
+            {
+                "name": "ResourceNotFoundException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with custom error message"
+            },
+            {
+                "name": "getResourceType",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the resource type"
+            },
+            {
+                "name": "getResourceId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the resource ID"
+            }
+        ]
+    },
+    {
+        "name": "DateTimeUtils",
+        "package": "com.gradlemedium207.common.util",
+        "type": "utility",
+        "description": "Utility class for date and time operations including formatting, parsing, timezone conversions, and date calculations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "formatDate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Formats a date according to the given pattern"
+            },
+            {
+                "name": "parseDate",
+                "returnType": "Date",
+                "parameters": [
+                    {
+                        "name": "dateStr",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Parses a date string according to the given pattern"
+            },
+            {
+                "name": "getCurrentTimestamp",
+                "returnType": "long",
+                "parameters": [],
+                "description": "Gets the current timestamp in milliseconds"
+            },
+            {
+                "name": "addDays",
+                "returnType": "Date",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "days",
+                        "type": "int"
+                    }
+                ],
+                "description": "Adds the specified number of days to a date"
+            },
+            {
+                "name": "addHours",
+                "returnType": "Date",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "hours",
+                        "type": "int"
+                    }
+                ],
+                "description": "Adds the specified number of hours to a date"
+            },
+            {
+                "name": "isDateBefore",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "date1",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "date2",
+                        "type": "Date"
+                    }
+                ],
+                "description": "Checks if date1 is before date2"
+            },
+            {
+                "name": "isDateAfter",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "date1",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "date2",
+                        "type": "Date"
+                    }
+                ],
+                "description": "Checks if date1 is after date2"
+            },
+            {
+                "name": "convertToUtc",
+                "returnType": "Date",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "timeZone",
+                        "type": "String"
+                    }
+                ],
+                "description": "Converts a date from given timezone to UTC"
+            }
+        ]
+    },
+    {
+        "name": "StringUtils",
+        "package": "com.gradlemedium207.common.util",
+        "type": "utility",
+        "description": "Utility class for string operations including validation, formatting, normalization, and common string manipulations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "isEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a string is null or empty"
+            },
+            {
+                "name": "isNotEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a string is not null and not empty"
+            },
+            {
+                "name": "isBlank",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a string is null, empty, or contains only whitespace"
+            },
+            {
+                "name": "isNotBlank",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a string is not blank"
+            },
+            {
+                "name": "trimToEmpty",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Trims a string and returns empty string if null"
+            },
+            {
+                "name": "capitalize",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Capitalizes the first character of a string"
+            },
+            {
+                "name": "toCamelCase",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Converts a string to camelCase format"
+            },
+            {
+                "name": "toSnakeCase",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Converts a string to snake_case format"
+            },
+            {
+                "name": "truncate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    },
+                    {
+                        "name": "maxLength",
+                        "type": "int"
+                    }
+                ],
+                "description": "Truncates a string to the specified maximum length"
+            }
+        ]
+    },
+    {
+        "name": "JsonUtils",
+        "package": "com.gradlemedium207.common.util",
+        "type": "utility",
+        "description": "Utility class for JSON serialization and deserialization operations with error handling and type conversion support",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toJson",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "object",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Converts an object to JSON string"
+            },
+            {
+                "name": "fromJson",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    },
+                    {
+                        "name": "clazz",
+                        "type": "Class<T>"
+                    }
+                ],
+                "description": "Converts a JSON string to an object of the specified class"
+            },
+            {
+                "name": "fromJsonList",
+                "returnType": "List<T>",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    },
+                    {
+                        "name": "clazz",
+                        "type": "Class<T>"
+                    }
+                ],
+                "description": "Converts a JSON string to a list of objects"
+            },
+            {
+                "name": "isValidJson",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates if a string is valid JSON format"
+            },
+            {
+                "name": "prettyPrint",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    }
+                ],
+                "description": "Formats JSON string for pretty printing"
+            },
+            {
+                "name": "getValue",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    },
+                    {
+                        "name": "path",
+                        "type": "String"
+                    }
+                ],
+                "description": "Extracts a value from JSON using dot notation path"
+            }
+        ]
+    },
+    {
+        "name": "EncryptionUtils",
+        "package": "com.gradlemedium207.common.util",
+        "type": "utility",
+        "description": "Utility class for encryption and hashing operations including password hashing, data encryption, and secure random generation",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "hashPassword",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "password",
+                        "type": "String"
+                    }
+                ],
+                "description": "Hashes a password using BCrypt algorithm"
+            },
+            {
+                "name": "verifyPassword",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "password",
+                        "type": "String"
+                    },
+                    {
+                        "name": "hashedPassword",
+                        "type": "String"
+                    }
+                ],
+                "description": "Verifies a password against its hash"
+            },
+            {
+                "name": "generateSalt",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generates a random salt for password hashing"
+            },
+            {
+                "name": "encrypt",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "String"
+                    },
+                    {
+                        "name": "key",
+                        "type": "String"
+                    }
+                ],
+                "description": "Encrypts data using AES encryption"
+            },
+            {
+                "name": "decrypt",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "encryptedData",
+                        "type": "String"
+                    },
+                    {
+                        "name": "key",
+                        "type": "String"
+                    }
+                ],
+                "description": "Decrypts data using AES decryption"
+            },
+            {
+                "name": "generateSecureRandom",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "length",
+                        "type": "int"
+                    }
+                ],
+                "description": "Generates a cryptographically secure random string"
+            },
+            {
+                "name": "md5Hash",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "String"
+                    }
+                ],
+                "description": "Generates MD5 hash of the input data"
+            },
+            {
+                "name": "sha256Hash",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "String"
+                    }
+                ],
+                "description": "Generates SHA-256 hash of the input data"
+            }
+        ]
+    },
+    {
+        "name": "ValidationUtils",
+        "package": "com.gradlemedium207.common.util",
+        "type": "utility",
+        "description": "Utility class for common validation operations including email validation, phone number validation, and data format validation",
+        "dependencies": ["com.gradlemedium207.common.exception.ValidationException"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "isValidEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates email address format"
+            },
+            {
+                "name": "isValidPhoneNumber",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates phone number format"
+            },
+            {
+                "name": "isValidUrl",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "url",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates URL format"
+            },
+            {
+                "name": "isValidIPAddress",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "ipAddress",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates IP address format"
+            },
+            {
+                "name": "validateRequired",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates that a field is not null or empty and throws ValidationException if invalid"
+            },
+            {
+                "name": "validateLength",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    },
+                    {
+                        "name": "minLength",
+                        "type": "int"
+                    },
+                    {
+                        "name": "maxLength",
+                        "type": "int"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates string length and throws ValidationException if invalid"
+            },
+            {
+                "name": "validateRange",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "Number"
+                    },
+                    {
+                        "name": "min",
+                        "type": "Number"
+                    },
+                    {
+                        "name": "max",
+                        "type": "Number"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates numeric value is within range and throws ValidationException if invalid"
+            },
+            {
+                "name": "validatePattern",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates string against regex pattern and throws ValidationException if invalid"
+            }
+        ]
+    }
+]

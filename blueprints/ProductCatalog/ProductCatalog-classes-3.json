@@ -1,0 +1,882 @@
+[
+    {
+        "name": "ProductReviewRepository",
+        "package": "com.gradlemedium207.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for product review data access operations",
+        "dependencies": ["com.gradlemedium207.productcatalog.model.ProductReview"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "List<ProductReview>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find reviews by product ID"
+            },
+            {
+                "name": "findByUserId",
+                "returnType": "List<ProductReview>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find reviews by user ID"
+            },
+            {
+                "name": "findByProductIdAndIsApprovedTrue",
+                "returnType": "List<ProductReview>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find approved reviews by product ID"
+            },
+            {
+                "name": "findByRatingGreaterThanEqual",
+                "returnType": "List<ProductReview>",
+                "parameters": [
+                    {
+                        "name": "rating",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Find reviews with rating greater than or equal to value"
+            },
+            {
+                "name": "countByProductId",
+                "returnType": "Long",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Count reviews by product ID"
+            },
+            {
+                "name": "findAverageRatingByProductId",
+                "returnType": "Double",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find average rating by product ID"
+            }
+        ]
+    },
+    {
+        "name": "InventoryRepository",
+        "package": "com.gradlemedium207.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for inventory data access operations",
+        "dependencies": ["com.gradlemedium207.productcatalog.model.Inventory"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "Inventory",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find inventory by product ID"
+            },
+            {
+                "name": "findByStockQuantityLessThan",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Find inventories with stock less than quantity"
+            },
+            {
+                "name": "findByStockQuantityLessThanEqual",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Find inventories with stock less than or equal to quantity"
+            },
+            {
+                "name": "findByWarehouseLocation",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "location",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find inventories by warehouse location"
+            },
+            {
+                "name": "findByReorderLevelGreaterThanStockQuantity",
+                "returnType": "List<Inventory>",
+                "parameters": [],
+                "description": "Find inventories that need reordering"
+            }
+        ]
+    },
+    {
+        "name": "PricingRuleRepository",
+        "package": "com.gradlemedium207.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for pricing rule data access operations",
+        "dependencies": ["com.gradlemedium207.productcatalog.model.PricingRule"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "List<PricingRule>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find pricing rules by product ID"
+            },
+            {
+                "name": "findByProductIdAndIsActiveTrue",
+                "returnType": "List<PricingRule>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find active pricing rules by product ID"
+            },
+            {
+                "name": "findByRuleType",
+                "returnType": "List<PricingRule>",
+                "parameters": [
+                    {
+                        "name": "ruleType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find pricing rules by type"
+            },
+            {
+                "name": "findByValidFromLessThanEqualAndValidToGreaterThanEqual",
+                "returnType": "List<PricingRule>",
+                "parameters": [
+                    {
+                        "name": "currentDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "currentDate2",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Find pricing rules valid for current date"
+            }
+        ]
+    },
+    {
+        "name": "ProductSearchRepository",
+        "package": "com.gradlemedium207.productcatalog.repository",
+        "type": "repository",
+        "description": "Elasticsearch repository for product search operations",
+        "dependencies": ["com.gradlemedium207.productcatalog.search.ProductSearchDocument"],
+        "implements": ["org.springframework.data.elasticsearch.repository.ElasticsearchRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "List<ProductSearchDocument>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by name in search index"
+            },
+            {
+                "name": "findByNameContaining",
+                "returnType": "List<ProductSearchDocument>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products with name containing text in search index"
+            },
+            {
+                "name": "findByCategoryName",
+                "returnType": "List<ProductSearchDocument>",
+                "parameters": [
+                    {
+                        "name": "categoryName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by category name in search index"
+            },
+            {
+                "name": "findByBrand",
+                "returnType": "List<ProductSearchDocument>",
+                "parameters": [
+                    {
+                        "name": "brand",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by brand in search index"
+            },
+            {
+                "name": "findByPriceBetween",
+                "returnType": "List<ProductSearchDocument>",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Find products within price range in search index"
+            }
+        ]
+    },
+    {
+        "name": "ProductDto",
+        "package": "com.gradlemedium207.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product information",
+        "dependencies": ["com.gradlemedium207.productcatalog.dto.CategoryDto", "com.gradlemedium207.productcatalog.dto.ProductAttributeDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Product ID"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Product name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Product description"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "Stock Keeping Unit identifier"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Product price"
+            },
+            {
+                "name": "category",
+                "type": "CategoryDto",
+                "description": "Product category"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Product brand"
+            },
+            {
+                "name": "weight",
+                "type": "Double",
+                "description": "Product weight"
+            },
+            {
+                "name": "dimensions",
+                "type": "String",
+                "description": "Product dimensions"
+            },
+            {
+                "name": "isActive",
+                "type": "Boolean",
+                "description": "Product active status"
+            },
+            {
+                "name": "attributes",
+                "type": "List<ProductAttributeDto>",
+                "description": "Product custom attributes"
+            },
+            {
+                "name": "averageRating",
+                "type": "Double",
+                "description": "Average product rating"
+            },
+            {
+                "name": "reviewCount",
+                "type": "Integer",
+                "description": "Total review count"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get product ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set product ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get product name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set product name"
+            },
+            {
+                "name": "getPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Get product price"
+            },
+            {
+                "name": "setPrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Set product price"
+            }
+        ]
+    },
+    {
+        "name": "CategoryDto",
+        "package": "com.gradlemedium207.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for category information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Category ID"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Category name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Category description"
+            },
+            {
+                "name": "parentCategoryId",
+                "type": "Long",
+                "description": "Parent category ID"
+            },
+            {
+                "name": "subCategories",
+                "type": "List<CategoryDto>",
+                "description": "Sub-categories"
+            },
+            {
+                "name": "isActive",
+                "type": "Boolean",
+                "description": "Category active status"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Category sort order"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get category ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set category ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get category name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set category name"
+            },
+            {
+                "name": "getParentCategoryId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get parent category ID"
+            },
+            {
+                "name": "setParentCategoryId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "parentCategoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set parent category ID"
+            }
+        ]
+    },
+    {
+        "name": "ProductAttributeDto",
+        "package": "com.gradlemedium207.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product attribute information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Attribute ID"
+            },
+            {
+                "name": "attributeName",
+                "type": "String",
+                "description": "Attribute name"
+            },
+            {
+                "name": "attributeValue",
+                "type": "String",
+                "description": "Attribute value"
+            },
+            {
+                "name": "attributeType",
+                "type": "String",
+                "description": "Attribute type"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get attribute ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set attribute ID"
+            },
+            {
+                "name": "getAttributeName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get attribute name"
+            },
+            {
+                "name": "setAttributeName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "attributeName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set attribute name"
+            },
+            {
+                "name": "getAttributeValue",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get attribute value"
+            },
+            {
+                "name": "setAttributeValue",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "attributeValue",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set attribute value"
+            }
+        ]
+    },
+    {
+        "name": "ProductVariantDto",
+        "package": "com.gradlemedium207.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product variant information",
+        "dependencies": ["com.gradlemedium207.productcatalog.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Variant ID"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Associated product ID"
+            },
+            {
+                "name": "variantName",
+                "type": "String",
+                "description": "Variant name"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "Variant SKU"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Variant price"
+            },
+            {
+                "name": "attributes",
+                "type": "Map<String, String>",
+                "description": "Variant attributes"
+            },
+            {
+                "name": "stockQuantity",
+                "type": "Integer",
+                "description": "Stock quantity for this variant"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get variant ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set variant ID"
+            },
+            {
+                "name": "getVariantName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get variant name"
+            },
+            {
+                "name": "setVariantName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "variantName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set variant name"
+            },
+            {
+                "name": "getPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Get variant price"
+            },
+            {
+                "name": "setPrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Set variant price"
+            }
+        ]
+    },
+    {
+        "name": "ProductImageDto",
+        "package": "com.gradlemedium207.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product image information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Image ID"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Associated product ID"
+            },
+            {
+                "name": "imageUrl",
+                "type": "String",
+                "description": "Image URL"
+            },
+            {
+                "name": "altText",
+                "type": "String",
+                "description": "Alternative text for image"
+            },
+            {
+                "name": "isPrimary",
+                "type": "Boolean",
+                "description": "Is this the primary image"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Image sort order"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get image ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set image ID"
+            },
+            {
+                "name": "getImageUrl",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get image URL"
+            },
+            {
+                "name": "setImageUrl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "imageUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set image URL"
+            },
+            {
+                "name": "getIsPrimary",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if this is the primary image"
+            },
+            {
+                "name": "setIsPrimary",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "isPrimary",
+                        "type": "Boolean"
+                    }
+                ],
+                "description": "Set primary image status"
+            }
+        ]
+    },
+    {
+        "name": "ProductReviewDto",
+        "package": "com.gradlemedium207.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product review information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Review ID"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Associated product ID"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "User who wrote the review"
+            },
+            {
+                "name": "rating",
+                "type": "Integer",
+                "description": "Rating from 1 to 5"
+            },
+            {
+                "name": "reviewText",
+                "type": "String",
+                "description": "Review text content"
+            },
+            {
+                "name": "isVerifiedPurchase",
+                "type": "Boolean",
+                "description": "Is this a verified purchase review"
+            },
+            {
+                "name": "isApproved",
+                "type": "Boolean",
+                "description": "Is this review approved"
+            },
+            {
+                "name": "reviewDate",
+                "type": "LocalDateTime",
+                "description": "Review date and time"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get review ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set review ID"
+            },
+            {
+                "name": "getRating",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Get rating"
+            },
+            {
+                "name": "setRating",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "rating",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Set rating"
+            },
+            {
+                "name": "getReviewText",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get review text"
+            },
+            {
+                "name": "setReviewText",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "reviewText",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set review text"
+            }
+        ]
+    }
+]

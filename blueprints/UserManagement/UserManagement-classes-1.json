@@ -1,0 +1,612 @@
+[
+    {
+        "name": "PermissionRepository",
+        "package": "com.gradlemedium207.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for Permission entity data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.Permission"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository<Permission, Long>",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Optional<Permission>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find permission by name"
+            },
+            {
+                "name": "findByResource",
+                "returnType": "List<Permission>",
+                "parameters": [
+                    {
+                        "name": "resource",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find permissions by resource"
+            },
+            {
+                "name": "findByResourceAndAction",
+                "returnType": "Optional<Permission>",
+                "parameters": [
+                    {
+                        "name": "resource",
+                        "type": "String"
+                    },
+                    {
+                        "name": "action",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find permission by resource and action"
+            }
+        ]
+    },
+    {
+        "name": "UserProfileRepository",
+        "package": "com.gradlemedium207.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for UserProfile entity data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.UserProfile"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository<UserProfile, Long>",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "Optional<UserProfile>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find user profile by user ID"
+            },
+            {
+                "name": "findByUserUsername",
+                "returnType": "Optional<UserProfile>",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user profile by username"
+            },
+            {
+                "name": "existsByUserId",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Check if user profile exists for user ID"
+            }
+        ]
+    },
+    {
+        "name": "AuthenticationTokenRepository",
+        "package": "com.gradlemedium207.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for AuthenticationToken entity data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.AuthenticationToken"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository<AuthenticationToken, Long>",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByTokenValue",
+                "returnType": "Optional<AuthenticationToken>",
+                "parameters": [
+                    {
+                        "name": "tokenValue",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find token by token value"
+            },
+            {
+                "name": "findByUserIdAndIsRevokedFalse",
+                "returnType": "List<AuthenticationToken>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find active tokens by user ID"
+            },
+            {
+                "name": "deleteByExpiresAtBefore",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "dateTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Delete expired tokens"
+            },
+            {
+                "name": "updateIsRevokedByUserId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "isRevoked",
+                        "type": "Boolean"
+                    }
+                ],
+                "description": "Update revoked status for user tokens"
+            }
+        ]
+    },
+    {
+        "name": "PasswordResetTokenRepository",
+        "package": "com.gradlemedium207.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for PasswordResetToken entity data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.PasswordResetToken"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository<PasswordResetToken, Long>",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByToken",
+                "returnType": "Optional<PasswordResetToken>",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find reset token by token value"
+            },
+            {
+                "name": "findByUserIdAndIsUsedFalse",
+                "returnType": "List<PasswordResetToken>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find unused reset tokens by user ID"
+            },
+            {
+                "name": "deleteByExpiresAtBefore",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "dateTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Delete expired reset tokens"
+            }
+        ]
+    },
+    {
+        "name": "UserSessionRepository",
+        "package": "com.gradlemedium207.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for UserSession entity data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.UserSession"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository<UserSession, Long>",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findBySessionId",
+                "returnType": "Optional<UserSession>",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find session by session ID"
+            },
+            {
+                "name": "findByUserIdAndIsActiveTrue",
+                "returnType": "List<UserSession>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find active sessions by user ID"
+            },
+            {
+                "name": "updateIsActiveByUserId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "isActive",
+                        "type": "Boolean"
+                    }
+                ],
+                "description": "Update active status for user sessions"
+            }
+        ]
+    },
+    {
+        "name": "AuditLogRepository",
+        "package": "com.gradlemedium207.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for AuditLog entity data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.AuditLog"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository<AuditLog, Long>",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "List<AuditLog>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find audit logs by user ID"
+            },
+            {
+                "name": "findByAction",
+                "returnType": "List<AuditLog>",
+                "parameters": [
+                    {
+                        "name": "action",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find audit logs by action"
+            },
+            {
+                "name": "findByTimestampBetween",
+                "returnType": "List<AuditLog>",
+                "parameters": [
+                    {
+                        "name": "startTime",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Find audit logs by time range"
+            }
+        ]
+    },
+    {
+        "name": "UserDTO",
+        "package": "com.gradlemedium207.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for user information",
+        "dependencies": ["com.gradlemedium207.common.BaseDTO"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.BaseDTO",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "User ID"
+            },
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Username"
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "description": "Email address"
+            },
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "First name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "Last name"
+            },
+            {
+                "name": "active",
+                "type": "Boolean",
+                "description": "Whether user is active"
+            },
+            {
+                "name": "emailVerified",
+                "type": "Boolean",
+                "description": "Whether email is verified"
+            },
+            {
+                "name": "lastLoginDate",
+                "type": "LocalDateTime",
+                "description": "Last login timestamp"
+            },
+            {
+                "name": "roles",
+                "type": "Set<String>",
+                "description": "Set of role names"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get user ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set user ID"
+            },
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get username"
+            },
+            {
+                "name": "setUsername",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set username"
+            }
+        ]
+    },
+    {
+        "name": "UserProfileDTO",
+        "package": "com.gradlemedium207.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for user profile information",
+        "dependencies": ["com.gradlemedium207.common.BaseDTO"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.BaseDTO",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Profile ID"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "Associated user ID"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "Phone number"
+            },
+            {
+                "name": "address",
+                "type": "String",
+                "description": "Address"
+            },
+            {
+                "name": "city",
+                "type": "String",
+                "description": "City"
+            },
+            {
+                "name": "country",
+                "type": "String",
+                "description": "Country"
+            },
+            {
+                "name": "dateOfBirth",
+                "type": "LocalDate",
+                "description": "Date of birth"
+            },
+            {
+                "name": "profilePictureUrl",
+                "type": "String",
+                "description": "Profile picture URL"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get profile ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set profile ID"
+            },
+            {
+                "name": "getUserId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get user ID"
+            },
+            {
+                "name": "setUserId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set user ID"
+            }
+        ]
+    },
+    {
+        "name": "LoginDTO",
+        "package": "com.gradlemedium207.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for user login credentials",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Username or email"
+            },
+            {
+                "name": "password",
+                "type": "String",
+                "description": "Password"
+            },
+            {
+                "name": "rememberMe",
+                "type": "Boolean",
+                "description": "Whether to remember the user"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get username"
+            },
+            {
+                "name": "setUsername",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set username"
+            },
+            {
+                "name": "getPassword",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get password"
+            },
+            {
+                "name": "setPassword",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "password",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set password"
+            }
+        ]
+    },
+    {
+        "name": "AuthTokenDTO",
+        "package": "com.gradlemedium207.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for authentication tokens",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "accessToken",
+                "type": "String",
+                "description": "JWT access token"
+            },
+            {
+                "name": "refreshToken",
+                "type": "String",
+                "description": "JWT refresh token"
+            },
+            {
+                "name": "tokenType",
+                "type": "String",
+                "description": "Type of token (Bearer)"
+            },
+            {
+                "name": "expiresIn",
+                "type": "Long",
+                "description": "Token expiration time in seconds"
+            },
+            {
+                "name": "scope",
+                "type": "String",
+                "description": "Token scope"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAccessToken",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get access token"
+            },
+            {
+                "name": "setAccessToken",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "accessToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set access token"
+            },
+            {
+                "name": "getRefreshToken",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get refresh token"
+            },
+            {
+                "name": "setRefreshToken",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "refreshToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set refresh token"
+            }
+        ]
+    }
+]

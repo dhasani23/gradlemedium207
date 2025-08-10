@@ -1,0 +1,466 @@
+[
+    {
+        "name": "ApplicationProperties",
+        "package": "com.gradlemedium207.config.properties",
+        "type": "configuration_properties",
+        "description": "Configuration properties class that binds application-specific configuration properties from application.yml or application.properties",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "serverPort",
+                "type": "int",
+                "description": "Server port configuration"
+            },
+            {
+                "name": "databaseUrl",
+                "type": "String",
+                "description": "Database connection URL"
+            },
+            {
+                "name": "databaseUsername",
+                "type": "String",
+                "description": "Database username"
+            },
+            {
+                "name": "databasePassword",
+                "type": "String",
+                "description": "Database password"
+            },
+            {
+                "name": "jwtSecret",
+                "type": "String",
+                "description": "JWT secret key for token generation"
+            },
+            {
+                "name": "jwtExpirationMs",
+                "type": "long",
+                "description": "JWT token expiration time in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getServerPort",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Gets the configured server port"
+            },
+            {
+                "name": "setServerPort",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "serverPort",
+                        "type": "int"
+                    }
+                ],
+                "description": "Sets the server port"
+            },
+            {
+                "name": "getDatabaseUrl",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the database URL"
+            },
+            {
+                "name": "setDatabaseUrl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "databaseUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the database URL"
+            }
+        ]
+    },
+    {
+        "name": "DatabaseConfiguration",
+        "package": "com.gradlemedium207.config.database",
+        "type": "configuration",
+        "description": "Database configuration class that sets up data sources, transaction management, and JPA configuration for the application",
+        "dependencies": ["javax.sql.DataSource", "org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean", "com.gradlemedium207.config.properties.ApplicationProperties"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "applicationProperties",
+                "type": "ApplicationProperties",
+                "description": "Application properties for database configuration"
+            }
+        ],
+        "methods": [
+            {
+                "name": "dataSource",
+                "returnType": "DataSource",
+                "parameters": [],
+                "description": "Creates and configures the main data source bean"
+            },
+            {
+                "name": "entityManagerFactory",
+                "returnType": "LocalContainerEntityManagerFactoryBean",
+                "parameters": [
+                    {
+                        "name": "dataSource",
+                        "type": "DataSource"
+                    }
+                ],
+                "description": "Creates the entity manager factory bean"
+            },
+            {
+                "name": "transactionManager",
+                "returnType": "PlatformTransactionManager",
+                "parameters": [
+                    {
+                        "name": "entityManagerFactory",
+                        "type": "EntityManagerFactory"
+                    }
+                ],
+                "description": "Creates the transaction manager"
+            }
+        ]
+    },
+    {
+        "name": "SecurityConfiguration",
+        "package": "com.gradlemedium207.config.security",
+        "type": "configuration",
+        "description": "Security configuration that defines authentication and authorization rules, CORS settings, and JWT configuration for the application",
+        "dependencies": ["org.springframework.security.config.annotation.web.builders.HttpSecurity", "org.springframework.security.crypto.password.PasswordEncoder", "com.gradlemedium207.config.properties.ApplicationProperties"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "applicationProperties",
+                "type": "ApplicationProperties",
+                "description": "Application properties for security configuration"
+            }
+        ],
+        "methods": [
+            {
+                "name": "passwordEncoder",
+                "returnType": "PasswordEncoder",
+                "parameters": [],
+                "description": "Creates a BCrypt password encoder bean"
+            },
+            {
+                "name": "configure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "http",
+                        "type": "HttpSecurity"
+                    }
+                ],
+                "description": "Configures HTTP security settings"
+            },
+            {
+                "name": "jwtAuthenticationEntryPoint",
+                "returnType": "AuthenticationEntryPoint",
+                "parameters": [],
+                "description": "Creates JWT authentication entry point"
+            },
+            {
+                "name": "jwtAuthenticationFilter",
+                "returnType": "JwtAuthenticationFilter",
+                "parameters": [],
+                "description": "Creates JWT authentication filter"
+            }
+        ]
+    },
+    {
+        "name": "CorsConfiguration",
+        "package": "com.gradlemedium207.config.web",
+        "type": "configuration",
+        "description": "CORS configuration that defines cross-origin resource sharing policies for web requests, enabling frontend applications to access the API",
+        "dependencies": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+        "implements": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "addCorsMappings",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "registry",
+                        "type": "CorsRegistry"
+                    }
+                ],
+                "description": "Configures CORS mappings for cross-origin requests"
+            },
+            {
+                "name": "corsConfigurationSource",
+                "returnType": "CorsConfigurationSource",
+                "parameters": [],
+                "description": "Creates CORS configuration source bean"
+            }
+        ]
+    },
+    {
+        "name": "SwaggerConfiguration",
+        "package": "com.gradlemedium207.config.swagger",
+        "type": "configuration",
+        "description": "Swagger/OpenAPI configuration for API documentation, providing interactive documentation and client SDK generation capabilities",
+        "dependencies": ["springfox.documentation.spring.web.plugins.Docket", "springfox.documentation.builders.ApiInfoBuilder"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "api",
+                "returnType": "Docket",
+                "parameters": [],
+                "description": "Creates the main Swagger Docket configuration"
+            },
+            {
+                "name": "apiInfo",
+                "returnType": "ApiInfo",
+                "parameters": [],
+                "description": "Creates API information for Swagger documentation"
+            },
+            {
+                "name": "securityContext",
+                "returnType": "SecurityContext",
+                "parameters": [],
+                "description": "Creates security context for Swagger"
+            }
+        ]
+    },
+    {
+        "name": "CacheConfiguration",
+        "package": "com.gradlemedium207.config.cache",
+        "type": "configuration",
+        "description": "Cache configuration that sets up application-level caching strategies, cache managers, and cache eviction policies for improved performance",
+        "dependencies": ["org.springframework.cache.CacheManager", "org.springframework.cache.annotation.EnableCaching"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "cacheManager",
+                "returnType": "CacheManager",
+                "parameters": [],
+                "description": "Creates and configures the application cache manager"
+            },
+            {
+                "name": "cacheKeyGenerator",
+                "returnType": "KeyGenerator",
+                "parameters": [],
+                "description": "Creates custom cache key generator"
+            },
+            {
+                "name": "cacheErrorHandler",
+                "returnType": "CacheErrorHandler",
+                "parameters": [],
+                "description": "Creates cache error handler for handling cache exceptions"
+            }
+        ]
+    },
+    {
+        "name": "MetricsConfiguration",
+        "package": "com.gradlemedium207.config.metrics",
+        "type": "configuration",
+        "description": "Metrics configuration that sets up application metrics collection, custom metrics, and integration with monitoring systems like Prometheus",
+        "dependencies": ["io.micrometer.core.instrument.MeterRegistry", "io.micrometer.prometheus.PrometheusMeterRegistry"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "prometheusMeterRegistry",
+                "returnType": "PrometheusMeterRegistry",
+                "parameters": [],
+                "description": "Creates Prometheus meter registry for metrics collection"
+            },
+            {
+                "name": "timerCustomizer",
+                "returnType": "MeterRegistryCustomizer",
+                "parameters": [],
+                "description": "Customizes timer metrics configuration"
+            },
+            {
+                "name": "commonTags",
+                "returnType": "MeterRegistryCustomizer",
+                "parameters": [],
+                "description": "Adds common tags to all metrics"
+            }
+        ]
+    },
+    {
+        "name": "SystemMonitoringService",
+        "package": "com.gradlemedium207.monitoring.service",
+        "type": "service",
+        "description": "Service that monitors system health, performance metrics, and provides diagnostic information about application modules and their dependencies",
+        "dependencies": ["io.micrometer.core.instrument.MeterRegistry", "com.gradlemedium207.common.util.SystemUtils"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "meterRegistry",
+                "type": "MeterRegistry",
+                "description": "Meter registry for metrics collection"
+            },
+            {
+                "name": "systemUtils",
+                "type": "SystemUtils",
+                "description": "System utility for system information"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getSystemHealth",
+                "returnType": "SystemHealthDto",
+                "parameters": [],
+                "description": "Gets comprehensive system health information"
+            },
+            {
+                "name": "getMemoryUsage",
+                "returnType": "MemoryUsageDto",
+                "parameters": [],
+                "description": "Gets current memory usage statistics"
+            },
+            {
+                "name": "getCpuUsage",
+                "returnType": "double",
+                "parameters": [],
+                "description": "Gets current CPU usage percentage"
+            },
+            {
+                "name": "getDiskUsage",
+                "returnType": "DiskUsageDto",
+                "parameters": [],
+                "description": "Gets disk usage information"
+            },
+            {
+                "name": "checkModuleHealth",
+                "returnType": "Map<String, Boolean>",
+                "parameters": [],
+                "description": "Checks health status of all application modules"
+            }
+        ]
+    },
+    {
+        "name": "SystemIntegrationService",
+        "package": "com.gradlemedium207.integration.service",
+        "type": "service",
+        "description": "Service that handles integration between different modules, manages cross-module communication, and ensures data consistency across module boundaries",
+        "dependencies": ["com.gradlemedium207.common.integration.ModuleCommunicator", "com.gradlemedium207.common.event.EventPublisher"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "moduleCommunicator",
+                "type": "ModuleCommunicator",
+                "description": "Module communication handler"
+            },
+            {
+                "name": "eventPublisher",
+                "type": "EventPublisher",
+                "description": "Event publisher for cross-module events"
+            }
+        ],
+        "methods": [
+            {
+                "name": "initializeModules",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Initializes all application modules"
+            },
+            {
+                "name": "synchronizeData",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "sourceModule",
+                        "type": "String"
+                    },
+                    {
+                        "name": "targetModule",
+                        "type": "String"
+                    }
+                ],
+                "description": "Synchronizes data between modules"
+            },
+            {
+                "name": "publishCrossModuleEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "targetModules",
+                        "type": "List<String>"
+                    }
+                ],
+                "description": "Publishes events to target modules"
+            },
+            {
+                "name": "validateModuleConsistency",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates data consistency across all modules"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationLifecycleManager",
+        "package": "com.gradlemedium207.lifecycle",
+        "type": "service",
+        "description": "Manages application lifecycle events, startup and shutdown procedures, and coordinates initialization and cleanup of all modules",
+        "dependencies": ["org.springframework.context.ApplicationContext", "com.gradlemedium207.common.service.LifecycleAware"],
+        "implements": ["org.springframework.context.ApplicationListener"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "applicationContext",
+                "type": "ApplicationContext",
+                "description": "Spring application context"
+            },
+            {
+                "name": "lifecycleAwareServices",
+                "type": "List<LifecycleAware>",
+                "description": "List of lifecycle-aware services"
+            }
+        ],
+        "methods": [
+            {
+                "name": "onApplicationEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "ApplicationEvent"
+                    }
+                ],
+                "description": "Handles application lifecycle events"
+            },
+            {
+                "name": "startupSequence",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Executes application startup sequence"
+            },
+            {
+                "name": "shutdownSequence",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Executes application shutdown sequence"
+            },
+            {
+                "name": "registerLifecycleAware",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "service",
+                        "type": "LifecycleAware"
+                    }
+                ],
+                "description": "Registers a lifecycle-aware service"
+            }
+        ]
+    }
+]

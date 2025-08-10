@@ -1,0 +1,376 @@
+[
+    {
+        "name": "OrderProcessingConfig",
+        "package": "com.gradlemedium207.orderprocessing.config",
+        "type": "configuration",
+        "description": "Main configuration class for the order processing module",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "orderProcessingProperties",
+                "returnType": "OrderProcessingProperties",
+                "parameters": [],
+                "description": "Creates configuration properties bean"
+            },
+            {
+                "name": "applicationEventPublisher",
+                "returnType": "ApplicationEventPublisher",
+                "parameters": [],
+                "description": "Creates event publisher bean"
+            },
+            {
+                "name": "taskExecutor",
+                "returnType": "TaskExecutor",
+                "parameters": [],
+                "description": "Creates task executor for async processing"
+            },
+            {
+                "name": "transactionTemplate",
+                "returnType": "TransactionTemplate",
+                "parameters": [],
+                "description": "Creates transaction template for programmatic transactions"
+            }
+        ]
+    },
+    {
+        "name": "OrderMapper",
+        "package": "com.gradlemedium207.orderprocessing.mapper",
+        "type": "mapper",
+        "description": "Mapper class for converting between Order entities and DTOs",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.Order", "com.gradlemedium207.orderprocessing.dto.OrderDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "OrderDto",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Converts Order entity to OrderDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Order",
+                "parameters": [
+                    {
+                        "name": "orderDto",
+                        "type": "OrderDto"
+                    }
+                ],
+                "description": "Converts OrderDto to Order entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "orders",
+                        "type": "List<Order>"
+                    }
+                ],
+                "description": "Converts list of Order entities to list of OrderDtos"
+            },
+            {
+                "name": "updateEntityFromDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    },
+                    {
+                        "name": "orderDto",
+                        "type": "OrderDto"
+                    }
+                ],
+                "description": "Updates Order entity from OrderDto"
+            }
+        ]
+    },
+    {
+        "name": "CartMapper",
+        "package": "com.gradlemedium207.orderprocessing.mapper",
+        "type": "mapper",
+        "description": "Mapper class for converting between Cart entities and DTOs",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.ShoppingCart", "com.gradlemedium207.orderprocessing.dto.CartDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "CartDto",
+                "parameters": [
+                    {
+                        "name": "cart",
+                        "type": "ShoppingCart"
+                    }
+                ],
+                "description": "Converts ShoppingCart entity to CartDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "ShoppingCart",
+                "parameters": [
+                    {
+                        "name": "cartDto",
+                        "type": "CartDto"
+                    }
+                ],
+                "description": "Converts CartDto to ShoppingCart entity"
+            },
+            {
+                "name": "updateEntityFromDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cart",
+                        "type": "ShoppingCart"
+                    },
+                    {
+                        "name": "cartDto",
+                        "type": "CartDto"
+                    }
+                ],
+                "description": "Updates ShoppingCart entity from CartDto"
+            }
+        ]
+    },
+    {
+        "name": "OrderValidator",
+        "package": "com.gradlemedium207.orderprocessing.validator",
+        "type": "validator",
+        "description": "Validator class for order business rules and constraints",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.Order"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "validateOrder",
+                "returnType": "ValidationResult",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validates order and returns validation result"
+            },
+            {
+                "name": "validateOrderItems",
+                "returnType": "ValidationResult",
+                "parameters": [
+                    {
+                        "name": "orderItems",
+                        "type": "List<OrderItem>"
+                    }
+                ],
+                "description": "Validates order items"
+            },
+            {
+                "name": "validateOrderAmount",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validates order amount constraints"
+            },
+            {
+                "name": "validateShippingAddress",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "address",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates shipping address format"
+            },
+            {
+                "name": "validateBusinessRules",
+                "returnType": "ValidationResult",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validates business-specific rules for order"
+            }
+        ]
+    },
+    {
+        "name": "CartValidator",
+        "package": "com.gradlemedium207.orderprocessing.validator",
+        "type": "validator",
+        "description": "Validator class for cart business rules and constraints",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.ShoppingCart"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "validateCart",
+                "returnType": "ValidationResult",
+                "parameters": [
+                    {
+                        "name": "cart",
+                        "type": "ShoppingCart"
+                    }
+                ],
+                "description": "Validates shopping cart and returns validation result"
+            },
+            {
+                "name": "validateCartItems",
+                "returnType": "ValidationResult",
+                "parameters": [
+                    {
+                        "name": "cartItems",
+                        "type": "List<CartItem>"
+                    }
+                ],
+                "description": "Validates cart items"
+            },
+            {
+                "name": "validateItemQuantity",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Validates item quantity constraints"
+            },
+            {
+                "name": "validateCartSize",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "cart",
+                        "type": "ShoppingCart"
+                    }
+                ],
+                "description": "Validates cart size constraints"
+            },
+            {
+                "name": "validateItemAvailability",
+                "returnType": "ValidationResult",
+                "parameters": [
+                    {
+                        "name": "cartItems",
+                        "type": "List<CartItem>"
+                    }
+                ],
+                "description": "Validates availability of items in cart"
+            }
+        ]
+    },
+    {
+        "name": "OrderUtils",
+        "package": "com.gradlemedium207.orderprocessing.util",
+        "type": "utility",
+        "description": "Utility class providing helper methods for order operations",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.Order"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "calculateOrderTotal",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "orderItems",
+                        "type": "List<OrderItem>"
+                    }
+                ],
+                "description": "Calculates total amount from order items"
+            },
+            {
+                "name": "generateOrderNumber",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generates unique order number"
+            },
+            {
+                "name": "formatOrderStatus",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Formats order status for display"
+            },
+            {
+                "name": "isOrderModifiable",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Checks if order can be modified"
+            },
+            {
+                "name": "isOrderCancellable",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Checks if order can be cancelled"
+            },
+            {
+                "name": "calculateTax",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Calculates tax amount for order"
+            },
+            {
+                "name": "calculateShipping",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Calculates shipping cost for order"
+            },
+            {
+                "name": "formatCurrency",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Formats currency amount for display"
+            }
+        ]
+    }
+]

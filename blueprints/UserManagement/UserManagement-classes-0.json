@@ -1,0 +1,943 @@
+[
+    {
+        "name": "User",
+        "package": "com.gradlemedium207.usermanagement.model",
+        "type": "entity",
+        "description": "Core user entity representing a user in the system with authentication and profile information",
+        "dependencies": ["com.gradlemedium207.common.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier for the user"
+            },
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Unique username for user authentication"
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "description": "User's email address"
+            },
+            {
+                "name": "passwordHash",
+                "type": "String",
+                "description": "Encrypted password hash"
+            },
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "User's first name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "User's last name"
+            },
+            {
+                "name": "active",
+                "type": "Boolean",
+                "description": "Whether the user account is active"
+            },
+            {
+                "name": "emailVerified",
+                "type": "Boolean",
+                "description": "Whether the user's email has been verified"
+            },
+            {
+                "name": "lastLoginDate",
+                "type": "LocalDateTime",
+                "description": "Timestamp of the user's last login"
+            },
+            {
+                "name": "roles",
+                "type": "Set<Role>",
+                "description": "Set of roles assigned to the user"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the user's ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the user's ID"
+            },
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the username"
+            },
+            {
+                "name": "setUsername",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the username"
+            },
+            {
+                "name": "getEmail",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the user's email"
+            },
+            {
+                "name": "setEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the user's email"
+            },
+            {
+                "name": "isActive",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if the user is active"
+            },
+            {
+                "name": "setActive",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "active",
+                        "type": "Boolean"
+                    }
+                ],
+                "description": "Set user active status"
+            }
+        ]
+    },
+    {
+        "name": "Role",
+        "package": "com.gradlemedium207.usermanagement.model",
+        "type": "entity",
+        "description": "Role entity representing user roles and permissions in the system",
+        "dependencies": ["com.gradlemedium207.common.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier for the role"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Name of the role"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Description of the role"
+            },
+            {
+                "name": "permissions",
+                "type": "Set<Permission>",
+                "description": "Set of permissions associated with this role"
+            },
+            {
+                "name": "users",
+                "type": "Set<User>",
+                "description": "Set of users assigned to this role"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the role's ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the role's ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the role name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the role name"
+            },
+            {
+                "name": "getDescription",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the role description"
+            },
+            {
+                "name": "setDescription",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "description",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the role description"
+            }
+        ]
+    },
+    {
+        "name": "Permission",
+        "package": "com.gradlemedium207.usermanagement.model",
+        "type": "entity",
+        "description": "Permission entity representing specific permissions that can be assigned to roles",
+        "dependencies": ["com.gradlemedium207.common.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier for the permission"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Name of the permission"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Description of the permission"
+            },
+            {
+                "name": "resource",
+                "type": "String",
+                "description": "Resource that this permission applies to"
+            },
+            {
+                "name": "action",
+                "type": "String",
+                "description": "Action that this permission allows"
+            },
+            {
+                "name": "roles",
+                "type": "Set<Role>",
+                "description": "Set of roles that have this permission"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the permission's ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the permission's ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the permission name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the permission name"
+            },
+            {
+                "name": "getResource",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the resource"
+            },
+            {
+                "name": "setResource",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "resource",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the resource"
+            }
+        ]
+    },
+    {
+        "name": "UserProfile",
+        "package": "com.gradlemedium207.usermanagement.model",
+        "type": "entity",
+        "description": "User profile entity containing detailed user profile information and preferences",
+        "dependencies": ["com.gradlemedium207.common.BaseEntity", "com.gradlemedium207.usermanagement.model.User"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier for the user profile"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Associated user entity"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "User's phone number"
+            },
+            {
+                "name": "address",
+                "type": "String",
+                "description": "User's address"
+            },
+            {
+                "name": "city",
+                "type": "String",
+                "description": "User's city"
+            },
+            {
+                "name": "country",
+                "type": "String",
+                "description": "User's country"
+            },
+            {
+                "name": "dateOfBirth",
+                "type": "LocalDate",
+                "description": "User's date of birth"
+            },
+            {
+                "name": "profilePictureUrl",
+                "type": "String",
+                "description": "URL to user's profile picture"
+            },
+            {
+                "name": "preferences",
+                "type": "String",
+                "description": "JSON string containing user preferences"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the profile's ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the profile's ID"
+            },
+            {
+                "name": "getUser",
+                "returnType": "User",
+                "parameters": [],
+                "description": "Get the associated user"
+            },
+            {
+                "name": "setUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Set the associated user"
+            },
+            {
+                "name": "getPhoneNumber",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the phone number"
+            },
+            {
+                "name": "setPhoneNumber",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the phone number"
+            }
+        ]
+    },
+    {
+        "name": "AuthenticationToken",
+        "package": "com.gradlemedium207.usermanagement.model",
+        "type": "entity",
+        "description": "Entity representing JWT authentication tokens for user sessions",
+        "dependencies": ["com.gradlemedium207.common.BaseEntity", "com.gradlemedium207.usermanagement.model.User"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier for the token"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Associated user entity"
+            },
+            {
+                "name": "tokenValue",
+                "type": "String",
+                "description": "The JWT token value"
+            },
+            {
+                "name": "tokenType",
+                "type": "String",
+                "description": "Type of token (ACCESS, REFRESH)"
+            },
+            {
+                "name": "issuedAt",
+                "type": "LocalDateTime",
+                "description": "When the token was issued"
+            },
+            {
+                "name": "expiresAt",
+                "type": "LocalDateTime",
+                "description": "When the token expires"
+            },
+            {
+                "name": "isRevoked",
+                "type": "Boolean",
+                "description": "Whether the token has been revoked"
+            },
+            {
+                "name": "deviceInfo",
+                "type": "String",
+                "description": "Information about the device that requested the token"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the token's ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the token's ID"
+            },
+            {
+                "name": "getTokenValue",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the token value"
+            },
+            {
+                "name": "setTokenValue",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "tokenValue",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the token value"
+            },
+            {
+                "name": "isExpired",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if the token is expired"
+            },
+            {
+                "name": "isRevoked",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if the token is revoked"
+            }
+        ]
+    },
+    {
+        "name": "PasswordResetToken",
+        "package": "com.gradlemedium207.usermanagement.model",
+        "type": "entity",
+        "description": "Entity representing password reset tokens for secure password recovery",
+        "dependencies": ["com.gradlemedium207.common.BaseEntity", "com.gradlemedium207.usermanagement.model.User"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier for the reset token"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Associated user entity"
+            },
+            {
+                "name": "token",
+                "type": "String",
+                "description": "The reset token value"
+            },
+            {
+                "name": "issuedAt",
+                "type": "LocalDateTime",
+                "description": "When the token was issued"
+            },
+            {
+                "name": "expiresAt",
+                "type": "LocalDateTime",
+                "description": "When the token expires"
+            },
+            {
+                "name": "isUsed",
+                "type": "Boolean",
+                "description": "Whether the token has been used"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the token's ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the token's ID"
+            },
+            {
+                "name": "getToken",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the reset token"
+            },
+            {
+                "name": "setToken",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the reset token"
+            },
+            {
+                "name": "isExpired",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if the token is expired"
+            },
+            {
+                "name": "isUsed",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if the token is used"
+            }
+        ]
+    },
+    {
+        "name": "UserSession",
+        "package": "com.gradlemedium207.usermanagement.model",
+        "type": "entity",
+        "description": "Entity representing active user sessions and session management",
+        "dependencies": ["com.gradlemedium207.common.BaseEntity", "com.gradlemedium207.usermanagement.model.User"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier for the session"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Associated user entity"
+            },
+            {
+                "name": "sessionId",
+                "type": "String",
+                "description": "Unique session identifier"
+            },
+            {
+                "name": "startTime",
+                "type": "LocalDateTime",
+                "description": "When the session started"
+            },
+            {
+                "name": "lastAccessTime",
+                "type": "LocalDateTime",
+                "description": "Last time the session was accessed"
+            },
+            {
+                "name": "ipAddress",
+                "type": "String",
+                "description": "IP address of the session"
+            },
+            {
+                "name": "userAgent",
+                "type": "String",
+                "description": "User agent string"
+            },
+            {
+                "name": "isActive",
+                "type": "Boolean",
+                "description": "Whether the session is active"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the session's ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the session's ID"
+            },
+            {
+                "name": "getSessionId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the session ID"
+            },
+            {
+                "name": "setSessionId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the session ID"
+            },
+            {
+                "name": "isActive",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if the session is active"
+            },
+            {
+                "name": "invalidate",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Invalidate the session"
+            }
+        ]
+    },
+    {
+        "name": "AuditLog",
+        "package": "com.gradlemedium207.usermanagement.model",
+        "type": "entity",
+        "description": "Entity for logging user activities and audit trails",
+        "dependencies": ["com.gradlemedium207.common.BaseEntity", "com.gradlemedium207.usermanagement.model.User"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier for the audit log"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Associated user entity"
+            },
+            {
+                "name": "action",
+                "type": "String",
+                "description": "Action that was performed"
+            },
+            {
+                "name": "resource",
+                "type": "String",
+                "description": "Resource that was affected"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "When the action occurred"
+            },
+            {
+                "name": "ipAddress",
+                "type": "String",
+                "description": "IP address from which the action was performed"
+            },
+            {
+                "name": "userAgent",
+                "type": "String",
+                "description": "User agent string"
+            },
+            {
+                "name": "details",
+                "type": "String",
+                "description": "Additional details about the action"
+            },
+            {
+                "name": "success",
+                "type": "Boolean",
+                "description": "Whether the action was successful"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the audit log's ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the audit log's ID"
+            },
+            {
+                "name": "getAction",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the action"
+            },
+            {
+                "name": "setAction",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "action",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the action"
+            },
+            {
+                "name": "getTimestamp",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Get the timestamp"
+            },
+            {
+                "name": "setTimestamp",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "timestamp",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Set the timestamp"
+            }
+        ]
+    },
+    {
+        "name": "UserRepository",
+        "package": "com.gradlemedium207.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for User entity data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.User"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository<User, Long>",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUsername",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by username"
+            },
+            {
+                "name": "findByEmail",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by email"
+            },
+            {
+                "name": "findByUsernameOrEmail",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    },
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by username or email"
+            },
+            {
+                "name": "findByActiveTrue",
+                "returnType": "List<User>",
+                "parameters": [],
+                "description": "Find all active users"
+            },
+            {
+                "name": "existsByUsername",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if username exists"
+            },
+            {
+                "name": "existsByEmail",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if email exists"
+            }
+        ]
+    },
+    {
+        "name": "RoleRepository",
+        "package": "com.gradlemedium207.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for Role entity data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium207.usermanagement.model.Role"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository<Role, Long>",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Optional<Role>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find role by name"
+            },
+            {
+                "name": "findByNameIn",
+                "returnType": "List<Role>",
+                "parameters": [
+                    {
+                        "name": "names",
+                        "type": "List<String>"
+                    }
+                ],
+                "description": "Find roles by names"
+            },
+            {
+                "name": "existsByName",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if role name exists"
+            }
+        ]
+    }
+]

@@ -1,0 +1,274 @@
+[
+    {
+        "name": "GlobalExceptionHandler",
+        "package": "com.gradlemedium207.config.exception",
+        "type": "controller_advice",
+        "description": "Global exception handler that provides centralized exception handling across the entire application, converting exceptions to appropriate HTTP responses",
+        "dependencies": ["com.gradlemedium207.common.exception.BusinessException", "com.gradlemedium207.common.dto.ErrorResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for exception handling"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleBusinessException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "BusinessException"
+                    }
+                ],
+                "description": "Handles business exceptions and returns appropriate error response"
+            },
+            {
+                "name": "handleValidationException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "MethodArgumentNotValidException"
+                    }
+                ],
+                "description": "Handles validation exceptions"
+            },
+            {
+                "name": "handleGenericException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Handles generic exceptions"
+            },
+            {
+                "name": "createErrorResponse",
+                "returnType": "ErrorResponse",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "code",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates standardized error response"
+            }
+        ]
+    },
+    {
+        "name": "HealthCheckController",
+        "package": "com.gradlemedium207.monitoring.controller",
+        "type": "controller",
+        "description": "Health check controller that provides application health status, system metrics, and readiness/liveness probes for monitoring and deployment orchestration",
+        "dependencies": ["org.springframework.boot.actuator.health.HealthIndicator", "com.gradlemedium207.monitoring.service.SystemMonitoringService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "systemMonitoringService",
+                "type": "SystemMonitoringService",
+                "description": "System monitoring service for health checks"
+            }
+        ],
+        "methods": [
+            {
+                "name": "health",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [],
+                "description": "Returns overall application health status"
+            },
+            {
+                "name": "readiness",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [],
+                "description": "Returns application readiness status"
+            },
+            {
+                "name": "liveness",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [],
+                "description": "Returns application liveness status"
+            },
+            {
+                "name": "metrics",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [],
+                "description": "Returns system metrics"
+            },
+            {
+                "name": "info",
+                "returnType": "ResponseEntity<Map<String, String>>",
+                "parameters": [],
+                "description": "Returns application information"
+            }
+        ]
+    },
+    {
+        "name": "ApiGatewayController",
+        "package": "com.gradlemedium207.gateway.controller",
+        "type": "controller",
+        "description": "API Gateway controller that provides unified REST endpoints and routes requests to appropriate modules, handling cross-cutting concerns like rate limiting and request logging",
+        "dependencies": ["com.gradlemedium207.usermanagement.service.UserService", "com.gradlemedium207.productcatalog.service.ProductService", "com.gradlemedium207.orderprocessing.service.OrderService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userService",
+                "type": "UserService",
+                "description": "User management service"
+            },
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Product catalog service"
+            },
+            {
+                "name": "orderService",
+                "type": "OrderService",
+                "description": "Order processing service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getUserProfile",
+                "returnType": "ResponseEntity<UserDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Routes user profile requests to user management module"
+            },
+            {
+                "name": "searchProducts",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pageable",
+                        "type": "Pageable"
+                    }
+                ],
+                "description": "Routes product search requests to product catalog module"
+            },
+            {
+                "name": "createOrder",
+                "returnType": "ResponseEntity<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "orderRequest",
+                        "type": "OrderRequestDto"
+                    }
+                ],
+                "description": "Routes order creation requests to order processing module"
+            },
+            {
+                "name": "getOrderHistory",
+                "returnType": "ResponseEntity<List<OrderDto>>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Routes order history requests to order processing module"
+            }
+        ]
+    },
+    {
+        "name": "IntegrationTestRunner",
+        "package": "com.gradlemedium207.integration.test",
+        "type": "test",
+        "description": "Integration test runner that orchestrates comprehensive testing scenarios across all modules, verifying end-to-end functionality and inter-module communication",
+        "dependencies": ["org.springframework.boot.test.context.SpringBootTest", "com.gradlemedium207.common.test.TestDataBuilder"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "testDataBuilder",
+                "type": "TestDataBuilder",
+                "description": "Test data builder for creating test scenarios"
+            },
+            {
+                "name": "testRestTemplate",
+                "type": "TestRestTemplate",
+                "description": "REST template for integration testing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "testCompleteUserJourney",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests complete user journey from registration to order completion"
+            },
+            {
+                "name": "testModuleIntegration",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests integration between all modules"
+            },
+            {
+                "name": "testErrorHandling",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests error handling across modules"
+            },
+            {
+                "name": "testPerformance",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests system performance under load"
+            },
+            {
+                "name": "setupTestData",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Sets up test data for integration tests"
+            }
+        ]
+    },
+    {
+        "name": "EcommerceApplication",
+        "package": "com.gradlemedium207",
+        "type": "application",
+        "description": "Main Spring Boot application class that serves as the entry point for the e-commerce platform, configuring component scanning and enabling auto-configuration",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "main",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Main method that starts the Spring Boot application"
+            },
+            {
+                "name": "commandLineRunner",
+                "returnType": "CommandLineRunner",
+                "parameters": [],
+                "description": "Creates command line runner for initialization tasks"
+            }
+        ]
+    }
+]

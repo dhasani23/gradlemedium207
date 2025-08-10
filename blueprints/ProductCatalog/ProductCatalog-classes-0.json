@@ -1,0 +1,932 @@
+[
+    {
+        "name": "ProductCatalogApplication",
+        "package": "com.gradlemedium207.productcatalog",
+        "type": "application",
+        "description": "Main application class for the ProductCatalog module with Spring Boot configuration",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "main",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Main method to bootstrap the Spring Boot application"
+            }
+        ]
+    },
+    {
+        "name": "Product",
+        "package": "com.gradlemedium207.productcatalog.model",
+        "type": "entity",
+        "description": "Core product entity representing a product in the catalog with all basic information",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.productcatalog.model.Category", "com.gradlemedium207.productcatalog.model.ProductAttribute"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Product name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Product description"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "Stock Keeping Unit identifier"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Product price"
+            },
+            {
+                "name": "category",
+                "type": "Category",
+                "description": "Product category"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Product brand"
+            },
+            {
+                "name": "weight",
+                "type": "Double",
+                "description": "Product weight"
+            },
+            {
+                "name": "dimensions",
+                "type": "String",
+                "description": "Product dimensions"
+            },
+            {
+                "name": "isActive",
+                "type": "Boolean",
+                "description": "Product active status"
+            },
+            {
+                "name": "attributes",
+                "type": "Set<ProductAttribute>",
+                "description": "Product custom attributes"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get product ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set product ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get product name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set product name"
+            },
+            {
+                "name": "getPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Get product price"
+            },
+            {
+                "name": "setPrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Set product price"
+            },
+            {
+                "name": "getCategory",
+                "returnType": "Category",
+                "parameters": [],
+                "description": "Get product category"
+            },
+            {
+                "name": "setCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Set product category"
+            }
+        ]
+    },
+    {
+        "name": "Category",
+        "package": "com.gradlemedium207.productcatalog.model",
+        "type": "entity",
+        "description": "Category entity representing hierarchical product categories",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Category name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Category description"
+            },
+            {
+                "name": "parentCategory",
+                "type": "Category",
+                "description": "Parent category for hierarchy"
+            },
+            {
+                "name": "subCategories",
+                "type": "Set<Category>",
+                "description": "Sub-categories"
+            },
+            {
+                "name": "isActive",
+                "type": "Boolean",
+                "description": "Category active status"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Category sort order"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get category ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get category name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set category name"
+            },
+            {
+                "name": "getParentCategory",
+                "returnType": "Category",
+                "parameters": [],
+                "description": "Get parent category"
+            },
+            {
+                "name": "setParentCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "parentCategory",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Set parent category"
+            },
+            {
+                "name": "getSubCategories",
+                "returnType": "Set<Category>",
+                "parameters": [],
+                "description": "Get sub-categories"
+            },
+            {
+                "name": "addSubCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "subCategory",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Add a sub-category"
+            }
+        ]
+    },
+    {
+        "name": "ProductAttribute",
+        "package": "com.gradlemedium207.productcatalog.model",
+        "type": "entity",
+        "description": "Entity for storing custom product attributes and their values",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Associated product"
+            },
+            {
+                "name": "attributeName",
+                "type": "String",
+                "description": "Attribute name"
+            },
+            {
+                "name": "attributeValue",
+                "type": "String",
+                "description": "Attribute value"
+            },
+            {
+                "name": "attributeType",
+                "type": "String",
+                "description": "Attribute type (STRING, NUMBER, BOOLEAN, etc.)"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get attribute ID"
+            },
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Get associated product"
+            },
+            {
+                "name": "setProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Set associated product"
+            },
+            {
+                "name": "getAttributeName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get attribute name"
+            },
+            {
+                "name": "setAttributeName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "attributeName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set attribute name"
+            },
+            {
+                "name": "getAttributeValue",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get attribute value"
+            },
+            {
+                "name": "setAttributeValue",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "attributeValue",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set attribute value"
+            }
+        ]
+    },
+    {
+        "name": "ProductVariant",
+        "package": "com.gradlemedium207.productcatalog.model",
+        "type": "entity",
+        "description": "Entity representing product variants with different properties like size, color, etc.",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Associated product"
+            },
+            {
+                "name": "variantName",
+                "type": "String",
+                "description": "Variant name"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "Variant SKU"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Variant price"
+            },
+            {
+                "name": "attributes",
+                "type": "Map<String, String>",
+                "description": "Variant attributes like size, color, etc."
+            },
+            {
+                "name": "stockQuantity",
+                "type": "Integer",
+                "description": "Stock quantity for this variant"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get variant ID"
+            },
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Get associated product"
+            },
+            {
+                "name": "setProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Set associated product"
+            },
+            {
+                "name": "getVariantName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get variant name"
+            },
+            {
+                "name": "setVariantName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "variantName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set variant name"
+            },
+            {
+                "name": "getPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Get variant price"
+            },
+            {
+                "name": "setPrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Set variant price"
+            },
+            {
+                "name": "getAttributes",
+                "returnType": "Map<String, String>",
+                "parameters": [],
+                "description": "Get variant attributes"
+            },
+            {
+                "name": "setAttributes",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "attributes",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Set variant attributes"
+            }
+        ]
+    },
+    {
+        "name": "ProductImage",
+        "package": "com.gradlemedium207.productcatalog.model",
+        "type": "entity",
+        "description": "Entity for storing product images and their metadata",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Associated product"
+            },
+            {
+                "name": "imageUrl",
+                "type": "String",
+                "description": "Image URL"
+            },
+            {
+                "name": "altText",
+                "type": "String",
+                "description": "Alternative text for image"
+            },
+            {
+                "name": "isPrimary",
+                "type": "Boolean",
+                "description": "Is this the primary image"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Image sort order"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get image ID"
+            },
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Get associated product"
+            },
+            {
+                "name": "setProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Set associated product"
+            },
+            {
+                "name": "getImageUrl",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get image URL"
+            },
+            {
+                "name": "setImageUrl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "imageUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set image URL"
+            },
+            {
+                "name": "getIsPrimary",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if this is the primary image"
+            },
+            {
+                "name": "setIsPrimary",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "isPrimary",
+                        "type": "Boolean"
+                    }
+                ],
+                "description": "Set primary image status"
+            }
+        ]
+    },
+    {
+        "name": "ProductReview",
+        "package": "com.gradlemedium207.productcatalog.model",
+        "type": "entity",
+        "description": "Entity representing customer reviews and ratings for products",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Associated product"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "User who wrote the review"
+            },
+            {
+                "name": "rating",
+                "type": "Integer",
+                "description": "Rating from 1 to 5"
+            },
+            {
+                "name": "reviewText",
+                "type": "String",
+                "description": "Review text content"
+            },
+            {
+                "name": "isVerifiedPurchase",
+                "type": "Boolean",
+                "description": "Is this a verified purchase review"
+            },
+            {
+                "name": "isApproved",
+                "type": "Boolean",
+                "description": "Is this review approved"
+            },
+            {
+                "name": "reviewDate",
+                "type": "LocalDateTime",
+                "description": "Review date and time"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get review ID"
+            },
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Get associated product"
+            },
+            {
+                "name": "setProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Set associated product"
+            },
+            {
+                "name": "getUserId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get user ID"
+            },
+            {
+                "name": "setUserId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set user ID"
+            },
+            {
+                "name": "getRating",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Get rating"
+            },
+            {
+                "name": "setRating",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "rating",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Set rating"
+            },
+            {
+                "name": "getReviewText",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get review text"
+            },
+            {
+                "name": "setReviewText",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "reviewText",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set review text"
+            }
+        ]
+    },
+    {
+        "name": "Inventory",
+        "package": "com.gradlemedium207.productcatalog.model",
+        "type": "entity",
+        "description": "Entity for tracking product inventory levels and stock management",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Associated product"
+            },
+            {
+                "name": "stockQuantity",
+                "type": "Integer",
+                "description": "Current stock quantity"
+            },
+            {
+                "name": "reservedQuantity",
+                "type": "Integer",
+                "description": "Reserved stock quantity"
+            },
+            {
+                "name": "reorderLevel",
+                "type": "Integer",
+                "description": "Reorder level threshold"
+            },
+            {
+                "name": "maxStockLevel",
+                "type": "Integer",
+                "description": "Maximum stock level"
+            },
+            {
+                "name": "warehouseLocation",
+                "type": "String",
+                "description": "Warehouse location"
+            },
+            {
+                "name": "lastUpdated",
+                "type": "LocalDateTime",
+                "description": "Last inventory update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get inventory ID"
+            },
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Get associated product"
+            },
+            {
+                "name": "setProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Set associated product"
+            },
+            {
+                "name": "getStockQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Get current stock quantity"
+            },
+            {
+                "name": "setStockQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "stockQuantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Set stock quantity"
+            },
+            {
+                "name": "getAvailableQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Get available quantity (stock - reserved)"
+            },
+            {
+                "name": "reserveStock",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Reserve stock if available"
+            },
+            {
+                "name": "releaseReservedStock",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Release reserved stock"
+            },
+            {
+                "name": "isReorderRequired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if reorder is required"
+            }
+        ]
+    },
+    {
+        "name": "PricingRule",
+        "package": "com.gradlemedium207.productcatalog.model",
+        "type": "entity",
+        "description": "Entity for defining product pricing rules and strategies",
+        "dependencies": ["com.gradlemedium207.common.model.BaseEntity", "com.gradlemedium207.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Associated product"
+            },
+            {
+                "name": "ruleName",
+                "type": "String",
+                "description": "Pricing rule name"
+            },
+            {
+                "name": "ruleType",
+                "type": "String",
+                "description": "Rule type (DISCOUNT, MARKUP, BULK_DISCOUNT, etc.)"
+            },
+            {
+                "name": "discountPercentage",
+                "type": "BigDecimal",
+                "description": "Discount percentage"
+            },
+            {
+                "name": "discountAmount",
+                "type": "BigDecimal",
+                "description": "Fixed discount amount"
+            },
+            {
+                "name": "minimumQuantity",
+                "type": "Integer",
+                "description": "Minimum quantity for rule application"
+            },
+            {
+                "name": "validFrom",
+                "type": "LocalDateTime",
+                "description": "Rule valid from date"
+            },
+            {
+                "name": "validTo",
+                "type": "LocalDateTime",
+                "description": "Rule valid to date"
+            },
+            {
+                "name": "isActive",
+                "type": "Boolean",
+                "description": "Rule active status"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get pricing rule ID"
+            },
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Get associated product"
+            },
+            {
+                "name": "setProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Set associated product"
+            },
+            {
+                "name": "getRuleName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get rule name"
+            },
+            {
+                "name": "setRuleName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "ruleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set rule name"
+            },
+            {
+                "name": "calculateDiscountedPrice",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "originalPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Calculate discounted price based on rule"
+            },
+            {
+                "name": "isRuleApplicable",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Check if rule is applicable for given quantity"
+            },
+            {
+                "name": "isRuleValid",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if rule is currently valid"
+            }
+        ]
+    }
+]

@@ -1,0 +1,887 @@
+[
+    {
+        "name": "RoleDTO",
+        "package": "com.gradlemedium207.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for role information",
+        "dependencies": ["com.gradlemedium207.common.BaseDTO"],
+        "implements": [],
+        "extends": "com.gradlemedium207.common.BaseDTO",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Role ID"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Role name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Role description"
+            },
+            {
+                "name": "permissions",
+                "type": "Set<String>",
+                "description": "Set of permission names"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get role ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set role ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get role name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set role name"
+            }
+        ]
+    },
+    {
+        "name": "PasswordService",
+        "package": "com.gradlemedium207.usermanagement.service",
+        "type": "service",
+        "description": "Service handling password encryption, validation, and reset functionality",
+        "dependencies": ["com.gradlemedium207.usermanagement.repository.PasswordResetTokenRepository", "com.gradlemedium207.usermanagement.repository.UserRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "passwordResetTokenRepository",
+                "type": "PasswordResetTokenRepository",
+                "description": "Repository for password reset tokens"
+            },
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "Repository for user entities"
+            },
+            {
+                "name": "passwordEncoder",
+                "type": "BCryptPasswordEncoder",
+                "description": "Password encoder for encryption"
+            }
+        ],
+        "methods": [
+            {
+                "name": "encryptPassword",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "rawPassword",
+                        "type": "String"
+                    }
+                ],
+                "description": "Encrypt a raw password"
+            },
+            {
+                "name": "validatePassword",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "rawPassword",
+                        "type": "String"
+                    },
+                    {
+                        "name": "encryptedPassword",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate a password against its encrypted version"
+            },
+            {
+                "name": "generateResetToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Generate a password reset token"
+            },
+            {
+                "name": "validateResetToken",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate a password reset token"
+            },
+            {
+                "name": "resetPassword",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    },
+                    {
+                        "name": "newPassword",
+                        "type": "String"
+                    }
+                ],
+                "description": "Reset password using a valid token"
+            }
+        ]
+    },
+    {
+        "name": "JwtTokenService",
+        "package": "com.gradlemedium207.usermanagement.service",
+        "type": "service",
+        "description": "Service for JWT token generation, validation, and management",
+        "dependencies": ["com.gradlemedium207.usermanagement.repository.AuthenticationTokenRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "authenticationTokenRepository",
+                "type": "AuthenticationTokenRepository",
+                "description": "Repository for authentication tokens"
+            },
+            {
+                "name": "jwtSecret",
+                "type": "String",
+                "description": "JWT secret key"
+            },
+            {
+                "name": "jwtExpirationMs",
+                "type": "Long",
+                "description": "JWT expiration time in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "generateToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    },
+                    {
+                        "name": "roles",
+                        "type": "Set<String>"
+                    }
+                ],
+                "description": "Generate a JWT token for a user"
+            },
+            {
+                "name": "validateToken",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate a JWT token"
+            },
+            {
+                "name": "getUsernameFromToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Extract username from JWT token"
+            },
+            {
+                "name": "getRolesFromToken",
+                "returnType": "Set<String>",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Extract roles from JWT token"
+            },
+            {
+                "name": "revokeToken",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Revoke a JWT token"
+            },
+            {
+                "name": "cleanupExpiredTokens",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Clean up expired tokens from database"
+            }
+        ]
+    },
+    {
+        "name": "AuditLogService",
+        "package": "com.gradlemedium207.usermanagement.service",
+        "type": "service",
+        "description": "Service for logging user activities and maintaining audit trails",
+        "dependencies": ["com.gradlemedium207.usermanagement.repository.AuditLogRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "auditLogRepository",
+                "type": "AuditLogRepository",
+                "description": "Repository for audit log entities"
+            }
+        ],
+        "methods": [
+            {
+                "name": "logUserAction",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "action",
+                        "type": "String"
+                    },
+                    {
+                        "name": "resource",
+                        "type": "String"
+                    },
+                    {
+                        "name": "success",
+                        "type": "Boolean"
+                    }
+                ],
+                "description": "Log a user action"
+            },
+            {
+                "name": "logUserActionWithDetails",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "action",
+                        "type": "String"
+                    },
+                    {
+                        "name": "resource",
+                        "type": "String"
+                    },
+                    {
+                        "name": "details",
+                        "type": "String"
+                    },
+                    {
+                        "name": "success",
+                        "type": "Boolean"
+                    }
+                ],
+                "description": "Log a user action with additional details"
+            },
+            {
+                "name": "getUserAuditLogs",
+                "returnType": "List<AuditLog>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get audit logs for a specific user"
+            },
+            {
+                "name": "getAuditLogsByAction",
+                "returnType": "List<AuditLog>",
+                "parameters": [
+                    {
+                        "name": "action",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get audit logs by action type"
+            },
+            {
+                "name": "getAuditLogsByTimeRange",
+                "returnType": "List<AuditLog>",
+                "parameters": [
+                    {
+                        "name": "startTime",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Get audit logs within a time range"
+            }
+        ]
+    },
+    {
+        "name": "UserService",
+        "package": "com.gradlemedium207.usermanagement.service",
+        "type": "service",
+        "description": "Core service for user management operations including user creation, updates, and profile management",
+        "dependencies": ["com.gradlemedium207.usermanagement.repository.UserRepository", "com.gradlemedium207.usermanagement.repository.UserProfileRepository", "com.gradlemedium207.usermanagement.service.PasswordService", "com.gradlemedium207.usermanagement.service.AuditLogService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "Repository for user entities"
+            },
+            {
+                "name": "userProfileRepository",
+                "type": "UserProfileRepository",
+                "description": "Repository for user profile entities"
+            },
+            {
+                "name": "passwordService",
+                "type": "PasswordService",
+                "description": "Service for password operations"
+            },
+            {
+                "name": "auditLogService",
+                "type": "AuditLogService",
+                "description": "Service for audit logging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createUser",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "userDTO",
+                        "type": "UserDTO"
+                    }
+                ],
+                "description": "Create a new user"
+            },
+            {
+                "name": "updateUser",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "userDTO",
+                        "type": "UserDTO"
+                    }
+                ],
+                "description": "Update an existing user"
+            },
+            {
+                "name": "getUserById",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get user by ID"
+            },
+            {
+                "name": "getUserByUsername",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get user by username"
+            },
+            {
+                "name": "activateUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Activate a user account"
+            },
+            {
+                "name": "deactivateUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deactivate a user account"
+            },
+            {
+                "name": "deleteUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete a user account"
+            }
+        ]
+    },
+    {
+        "name": "AuthenticationService",
+        "package": "com.gradlemedium207.usermanagement.service",
+        "type": "service",
+        "description": "Service handling user authentication, JWT token generation and validation",
+        "dependencies": ["com.gradlemedium207.usermanagement.repository.UserRepository", "com.gradlemedium207.usermanagement.repository.AuthenticationTokenRepository", "com.gradlemedium207.usermanagement.service.JwtTokenService", "com.gradlemedium207.usermanagement.service.PasswordService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "Repository for user entities"
+            },
+            {
+                "name": "authenticationTokenRepository",
+                "type": "AuthenticationTokenRepository",
+                "description": "Repository for authentication tokens"
+            },
+            {
+                "name": "jwtTokenService",
+                "type": "JwtTokenService",
+                "description": "Service for JWT token operations"
+            },
+            {
+                "name": "passwordService",
+                "type": "PasswordService",
+                "description": "Service for password operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "authenticate",
+                "returnType": "AuthTokenDTO",
+                "parameters": [
+                    {
+                        "name": "loginDTO",
+                        "type": "LoginDTO"
+                    }
+                ],
+                "description": "Authenticate user and generate tokens"
+            },
+            {
+                "name": "refreshToken",
+                "returnType": "AuthTokenDTO",
+                "parameters": [
+                    {
+                        "name": "refreshToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Refresh authentication token"
+            },
+            {
+                "name": "logout",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Logout user and invalidate tokens"
+            },
+            {
+                "name": "validateToken",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate authentication token"
+            },
+            {
+                "name": "getCurrentUser",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get current user from token"
+            }
+        ]
+    },
+    {
+        "name": "AuthorizationService",
+        "package": "com.gradlemedium207.usermanagement.service",
+        "type": "service",
+        "description": "Service managing user authorization and role-based access control",
+        "dependencies": ["com.gradlemedium207.usermanagement.repository.RoleRepository", "com.gradlemedium207.usermanagement.repository.PermissionRepository", "com.gradlemedium207.usermanagement.repository.UserRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "roleRepository",
+                "type": "RoleRepository",
+                "description": "Repository for role entities"
+            },
+            {
+                "name": "permissionRepository",
+                "type": "PermissionRepository",
+                "description": "Repository for permission entities"
+            },
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "Repository for user entities"
+            }
+        ],
+        "methods": [
+            {
+                "name": "hasPermission",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "resource",
+                        "type": "String"
+                    },
+                    {
+                        "name": "action",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if user has permission for resource and action"
+            },
+            {
+                "name": "hasRole",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if user has a specific role"
+            },
+            {
+                "name": "getUserPermissions",
+                "returnType": "Set<Permission>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get all permissions for a user"
+            },
+            {
+                "name": "getUserRoles",
+                "returnType": "Set<Role>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get all roles for a user"
+            },
+            {
+                "name": "assignRoleToUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Assign a role to a user"
+            },
+            {
+                "name": "removeRoleFromUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Remove a role from a user"
+            }
+        ]
+    },
+    {
+        "name": "RoleService",
+        "package": "com.gradlemedium207.usermanagement.service",
+        "type": "service",
+        "description": "Service for managing user roles and role assignments",
+        "dependencies": ["com.gradlemedium207.usermanagement.repository.RoleRepository", "com.gradlemedium207.usermanagement.repository.PermissionRepository", "com.gradlemedium207.usermanagement.service.AuditLogService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "roleRepository",
+                "type": "RoleRepository",
+                "description": "Repository for role entities"
+            },
+            {
+                "name": "permissionRepository",
+                "type": "PermissionRepository",
+                "description": "Repository for permission entities"
+            },
+            {
+                "name": "auditLogService",
+                "type": "AuditLogService",
+                "description": "Service for audit logging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createRole",
+                "returnType": "Role",
+                "parameters": [
+                    {
+                        "name": "roleDTO",
+                        "type": "RoleDTO"
+                    }
+                ],
+                "description": "Create a new role"
+            },
+            {
+                "name": "updateRole",
+                "returnType": "Role",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleDTO",
+                        "type": "RoleDTO"
+                    }
+                ],
+                "description": "Update an existing role"
+            },
+            {
+                "name": "deleteRole",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete a role"
+            },
+            {
+                "name": "getRoleById",
+                "returnType": "Role",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get role by ID"
+            },
+            {
+                "name": "getAllRoles",
+                "returnType": "List<Role>",
+                "parameters": [],
+                "description": "Get all roles"
+            },
+            {
+                "name": "assignPermissionToRole",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "permissionId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Assign a permission to a role"
+            },
+            {
+                "name": "removePermissionFromRole",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "permissionId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Remove a permission from a role"
+            }
+        ]
+    },
+    {
+        "name": "UserSessionService",
+        "package": "com.gradlemedium207.usermanagement.service",
+        "type": "service",
+        "description": "Service managing user sessions and session lifecycle",
+        "dependencies": ["com.gradlemedium207.usermanagement.repository.UserSessionRepository", "com.gradlemedium207.usermanagement.service.AuditLogService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userSessionRepository",
+                "type": "UserSessionRepository",
+                "description": "Repository for user session entities"
+            },
+            {
+                "name": "auditLogService",
+                "type": "AuditLogService",
+                "description": "Service for audit logging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createSession",
+                "returnType": "UserSession",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "sessionId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "ipAddress",
+                        "type": "String"
+                    },
+                    {
+                        "name": "userAgent",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create a new user session"
+            },
+            {
+                "name": "updateSessionAccess",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Update last access time for a session"
+            },
+            {
+                "name": "invalidateSession",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Invalidate a user session"
+            },
+            {
+                "name": "invalidateAllUserSessions",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Invalidate all sessions for a user"
+            },
+            {
+                "name": "getActiveUserSessions",
+                "returnType": "List<UserSession>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get all active sessions for a user"
+            },
+            {
+                "name": "isSessionValid",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if a session is valid"
+            }
+        ]
+    }
+]

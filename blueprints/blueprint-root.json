@@ -1,0 +1,196 @@
+{
+    "module": "Root",
+    "description": "The main application module that bootstraps the entire e-commerce platform, providing application entry point, global configuration, cross-cutting concerns, and system-wide integrations. This module contains the main Spring Boot application class, global exception handlers, application-wide configuration properties, database configuration, security configuration, and API gateway functionality. It orchestrates all other modules, provides health checks and monitoring endpoints, manages application lifecycle, and handles cross-module communication. The module also includes integration tests that verify the interaction between all modules and provides the main REST API endpoints that delegate to appropriate modules.",
+    "file_count": 15,
+    "module_path": ".",
+    "internal_dependencies": ["Common", "UserManagement", "ProductCatalog", "OrderProcessing", "PaymentGateway"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "1.5.22.RELEASE",
+        "spring-boot-starter-actuator": "1.5.22.RELEASE",
+        "spring-boot-starter-data-jpa": "1.5.22.RELEASE",
+        "mysql-connector-java": "5.1.49",
+        "spring-boot-starter-test": "1.5.22.RELEASE",
+        "micrometer-registry-prometheus": "0.12.0.RELEASE"
+    },
+    "classes": [
+        {
+            "name": "EcommerceApplication",
+            "package": "com.gradlemedium207",
+            "type": "application",
+            "description": "Main Spring Boot application class that serves as the entry point for the e-commerce platform, configuring component scanning and enabling auto-configuration",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "GlobalExceptionHandler",
+            "package": "com.gradlemedium207.config.exception",
+            "type": "controller_advice",
+            "description": "Global exception handler that provides centralized exception handling across the entire application, converting exceptions to appropriate HTTP responses",
+            "dependencies": ["com.gradlemedium207.common.exception.BusinessException", "com.gradlemedium207.common.dto.ErrorResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DatabaseConfiguration",
+            "package": "com.gradlemedium207.config.database",
+            "type": "configuration",
+            "description": "Database configuration class that sets up data sources, transaction management, and JPA configuration for the application",
+            "dependencies": ["javax.sql.DataSource", "org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SecurityConfiguration",
+            "package": "com.gradlemedium207.config.security",
+            "type": "configuration",
+            "description": "Security configuration that defines authentication and authorization rules, CORS settings, and JWT configuration for the application",
+            "dependencies": ["org.springframework.security.config.annotation.web.builders.HttpSecurity", "org.springframework.security.crypto.password.PasswordEncoder"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationProperties",
+            "package": "com.gradlemedium207.config.properties",
+            "type": "configuration_properties",
+            "description": "Configuration properties class that binds application-specific configuration properties from application.yml or application.properties",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApiGatewayController",
+            "package": "com.gradlemedium207.gateway.controller",
+            "type": "controller",
+            "description": "API Gateway controller that provides unified REST endpoints and routes requests to appropriate modules, handling cross-cutting concerns like rate limiting and request logging",
+            "dependencies": ["com.gradlemedium207.usermanagement.service.UserService", "com.gradlemedium207.productcatalog.service.ProductService", "com.gradlemedium207.orderprocessing.service.OrderService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "HealthCheckController",
+            "package": "com.gradlemedium207.monitoring.controller",
+            "type": "controller",
+            "description": "Health check controller that provides application health status, system metrics, and readiness/liveness probes for monitoring and deployment orchestration",
+            "dependencies": ["org.springframework.boot.actuator.health.HealthIndicator", "com.gradlemedium207.monitoring.service.SystemMonitoringService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SystemMonitoringService",
+            "package": "com.gradlemedium207.monitoring.service",
+            "type": "service",
+            "description": "Service that monitors system health, performance metrics, and provides diagnostic information about application modules and their dependencies",
+            "dependencies": ["io.micrometer.core.instrument.MeterRegistry", "com.gradlemedium207.common.util.SystemUtils"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationLifecycleManager",
+            "package": "com.gradlemedium207.lifecycle",
+            "type": "service",
+            "description": "Manages application lifecycle events, startup and shutdown procedures, and coordinates initialization and cleanup of all modules",
+            "dependencies": ["org.springframework.context.ApplicationContext", "com.gradlemedium207.common.service.LifecycleAware"],
+            "implements": ["org.springframework.context.ApplicationListener"],
+            "extends": ""
+        },
+        {
+            "name": "CorsConfiguration",
+            "package": "com.gradlemedium207.config.web",
+            "type": "configuration",
+            "description": "CORS configuration that defines cross-origin resource sharing policies for web requests, enabling frontend applications to access the API",
+            "dependencies": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+            "implements": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+            "extends": ""
+        },
+        {
+            "name": "SwaggerConfiguration",
+            "package": "com.gradlemedium207.config.swagger",
+            "type": "configuration",
+            "description": "Swagger/OpenAPI configuration for API documentation, providing interactive documentation and client SDK generation capabilities",
+            "dependencies": ["springfox.documentation.spring.web.plugins.Docket", "springfox.documentation.builders.ApiInfoBuilder"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CacheConfiguration",
+            "package": "com.gradlemedium207.config.cache",
+            "type": "configuration",
+            "description": "Cache configuration that sets up application-level caching strategies, cache managers, and cache eviction policies for improved performance",
+            "dependencies": ["org.springframework.cache.CacheManager", "org.springframework.cache.annotation.EnableCaching"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "IntegrationTestRunner",
+            "package": "com.gradlemedium207.integration.test",
+            "type": "test",
+            "description": "Integration test runner that orchestrates comprehensive testing scenarios across all modules, verifying end-to-end functionality and inter-module communication",
+            "dependencies": ["org.springframework.boot.test.context.SpringBootTest", "com.gradlemedium207.common.test.TestDataBuilder"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SystemIntegrationService",
+            "package": "com.gradlemedium207.integration.service",
+            "type": "service",
+            "description": "Service that handles integration between different modules, manages cross-module communication, and ensures data consistency across module boundaries",
+            "dependencies": ["com.gradlemedium207.common.integration.ModuleCommunicator", "com.gradlemedium207.common.event.EventPublisher"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "MetricsConfiguration",
+            "package": "com.gradlemedium207.config.metrics",
+            "type": "configuration",
+            "description": "Metrics configuration that sets up application metrics collection, custom metrics, and integration with monitoring systems like Prometheus",
+            "dependencies": ["io.micrometer.core.instrument.MeterRegistry", "io.micrometer.prometheus.PrometheusMeterRegistry"],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "./build.gradle",
+            "description": "Gradle build file for the Root module containing project dependencies, build configuration, and module coordination"
+        },
+        {
+            "path": "./src/main/resources/application.yml",
+            "description": "Main application configuration file containing database connections, server settings, and module-specific configurations"
+        },
+        {
+            "path": "./src/main/resources/application-dev.yml",
+            "description": "Development environment specific configuration properties"
+        },
+        {
+            "path": "./src/main/resources/application-prod.yml",
+            "description": "Production environment specific configuration properties"
+        },
+        {
+            "path": "./src/main/resources/logback-spring.xml",
+            "description": "Logging configuration file for application-wide logging settings and appenders"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium207.config.properties.ApplicationProperties",
+        "com.gradlemedium207.common.util.SystemUtils",
+        "com.gradlemedium207.common.service.LifecycleAware",
+        "com.gradlemedium207.common.integration.ModuleCommunicator",
+        "com.gradlemedium207.common.event.EventPublisher",
+        "com.gradlemedium207.common.test.TestDataBuilder",
+        "com.gradlemedium207.config.database.DatabaseConfiguration",
+        "com.gradlemedium207.config.security.SecurityConfiguration",
+        "com.gradlemedium207.config.web.CorsConfiguration",
+        "com.gradlemedium207.config.swagger.SwaggerConfiguration",
+        "com.gradlemedium207.config.cache.CacheConfiguration",
+        "com.gradlemedium207.config.metrics.MetricsConfiguration",
+        "com.gradlemedium207.monitoring.service.SystemMonitoringService",
+        "com.gradlemedium207.integration.service.SystemIntegrationService",
+        "com.gradlemedium207.lifecycle.ApplicationLifecycleManager",
+        "com.gradlemedium207.config.exception.GlobalExceptionHandler",
+        "com.gradlemedium207.monitoring.controller.HealthCheckController",
+        "com.gradlemedium207.gateway.controller.ApiGatewayController",
+        "com.gradlemedium207.integration.test.IntegrationTestRunner",
+        "com.gradlemedium207.EcommerceApplication"
+    ]
+}

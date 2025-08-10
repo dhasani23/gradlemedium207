@@ -1,0 +1,804 @@
+[
+    {
+        "name": "OrderService",
+        "package": "com.gradlemedium207.orderprocessing.service",
+        "type": "service",
+        "description": "Core service for order business logic including creation, validation, and lifecycle management",
+        "dependencies": ["com.gradlemedium207.orderprocessing.repository.OrderRepository", "com.gradlemedium207.orderprocessing.service.InventoryService", "com.gradlemedium207.orderprocessing.service.OrderStateMachineService", "com.gradlemedium207.orderprocessing.service.NotificationService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderRepository",
+                "type": "OrderRepository",
+                "description": "Repository for order data access"
+            },
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Service for inventory management"
+            },
+            {
+                "name": "orderStateMachineService",
+                "type": "OrderStateMachineService",
+                "description": "Service for order state management"
+            },
+            {
+                "name": "notificationService",
+                "type": "NotificationService",
+                "description": "Service for sending notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createOrder",
+                "returnType": "Order",
+                "parameters": [
+                    {
+                        "name": "createOrderRequest",
+                        "type": "CreateOrderRequest"
+                    }
+                ],
+                "description": "Creates a new order from the request"
+            },
+            {
+                "name": "getOrderById",
+                "returnType": "Order",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Retrieves an order by its ID"
+            },
+            {
+                "name": "updateOrderStatus",
+                "returnType": "Order",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Updates the status of an order"
+            },
+            {
+                "name": "cancelOrder",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Cancels an order"
+            },
+            {
+                "name": "getOrdersByUserId",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Retrieves all orders for a specific user"
+            },
+            {
+                "name": "processOrder",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Processes an order through the workflow"
+            }
+        ]
+    },
+    {
+        "name": "CartService",
+        "package": "com.gradlemedium207.orderprocessing.service",
+        "type": "service",
+        "description": "Service for shopping cart management including item manipulation and cart conversion to orders",
+        "dependencies": ["com.gradlemedium207.orderprocessing.repository.ShoppingCartRepository", "com.gradlemedium207.orderprocessing.repository.CartItemRepository", "com.gradlemedium207.productcatalog.service.ProductService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "shoppingCartRepository",
+                "type": "ShoppingCartRepository",
+                "description": "Repository for shopping cart data access"
+            },
+            {
+                "name": "cartItemRepository",
+                "type": "CartItemRepository",
+                "description": "Repository for cart item data access"
+            },
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Service for product operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "addToCart",
+                "returnType": "ShoppingCart",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Adds an item to the user's cart"
+            },
+            {
+                "name": "removeFromCart",
+                "returnType": "ShoppingCart",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Removes an item from the user's cart"
+            },
+            {
+                "name": "updateCartItemQuantity",
+                "returnType": "ShoppingCart",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Updates the quantity of an item in the cart"
+            },
+            {
+                "name": "getCartByUserId",
+                "returnType": "ShoppingCart",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Retrieves the shopping cart for a user"
+            },
+            {
+                "name": "clearCart",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Clears all items from the user's cart"
+            },
+            {
+                "name": "convertCartToOrder",
+                "returnType": "CreateOrderRequest",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Converts cart items to order request"
+            }
+        ]
+    },
+    {
+        "name": "InventoryService",
+        "package": "com.gradlemedium207.orderprocessing.service",
+        "type": "service",
+        "description": "Service for inventory management and availability checking",
+        "dependencies": ["com.gradlemedium207.productcatalog.service.ProductService", "com.gradlemedium207.orderprocessing.model.Order"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Service for product operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "checkInventoryAvailability",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Checks if sufficient inventory is available for a product"
+            },
+            {
+                "name": "reserveInventory",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Reserves inventory for all items in an order"
+            },
+            {
+                "name": "releaseInventory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Releases reserved inventory for an order"
+            },
+            {
+                "name": "confirmInventoryReservation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Confirms the inventory reservation for an order"
+            },
+            {
+                "name": "validateOrderInventory",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validates inventory for all items in order and returns validation errors"
+            }
+        ]
+    },
+    {
+        "name": "OrderStateMachineService",
+        "package": "com.gradlemedium207.orderprocessing.service",
+        "type": "service",
+        "description": "Service managing order state transitions using Spring State Machine",
+        "dependencies": ["com.gradlemedium207.orderprocessing.enums.OrderStatus", "com.gradlemedium207.orderprocessing.model.Order", "org.springframework.statemachine.StateMachine"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "stateMachine",
+                "type": "StateMachine<OrderStatus, String>",
+                "description": "Spring state machine for order state management"
+            }
+        ],
+        "methods": [
+            {
+                "name": "transitionOrderState",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    },
+                    {
+                        "name": "targetStatus",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Transitions order to target status if transition is valid"
+            },
+            {
+                "name": "isValidTransition",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "currentStatus",
+                        "type": "OrderStatus"
+                    },
+                    {
+                        "name": "targetStatus",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Checks if transition from current to target status is valid"
+            },
+            {
+                "name": "getValidTransitions",
+                "returnType": "List<OrderStatus>",
+                "parameters": [
+                    {
+                        "name": "currentStatus",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Returns list of valid next states from current status"
+            },
+            {
+                "name": "initializeStateMachine",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "initialStatus",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Initializes the state machine with given initial status"
+            }
+        ]
+    },
+    {
+        "name": "PaymentCoordinationService",
+        "package": "com.gradlemedium207.orderprocessing.service",
+        "type": "service",
+        "description": "Service coordinating payment operations with payment gateway module",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.Order", "com.gradlemedium207.orderprocessing.dto.PaymentRequest"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "initiatePayment",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Initiates payment processing for an order"
+            },
+            {
+                "name": "verifyPayment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "paymentId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Verifies the payment status for an order"
+            },
+            {
+                "name": "cancelPayment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "paymentId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Cancels a payment for an order"
+            },
+            {
+                "name": "processRefund",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Processes a refund for an order"
+            }
+        ]
+    },
+    {
+        "name": "ShippingService",
+        "package": "com.gradlemedium207.orderprocessing.service",
+        "type": "service",
+        "description": "Service managing shipping operations and tracking",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.Order", "com.gradlemedium207.orderprocessing.dto.ShippingRequest"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "arrangeShipping",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Arranges shipping for an order and returns tracking number"
+            },
+            {
+                "name": "updateShippingStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "ShippingStatus"
+                    }
+                ],
+                "description": "Updates the shipping status of an order"
+            },
+            {
+                "name": "getTrackingInfo",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Retrieves tracking information for an order"
+            },
+            {
+                "name": "calculateShippingCost",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Calculates shipping cost for an order"
+            },
+            {
+                "name": "cancelShipping",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Cancels shipping arrangement for an order"
+            }
+        ]
+    },
+    {
+        "name": "OrderValidationService",
+        "package": "com.gradlemedium207.orderprocessing.service",
+        "type": "service",
+        "description": "Service for order validation including business rules and constraints",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.Order", "com.gradlemedium207.orderprocessing.service.InventoryService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Service for inventory validation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validateOrder",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validates an order and returns list of validation errors"
+            },
+            {
+                "name": "validateOrderItems",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "orderItems",
+                        "type": "List<OrderItem>"
+                    }
+                ],
+                "description": "Validates order items and returns validation errors"
+            },
+            {
+                "name": "validateBusinessRules",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validates business rules for an order"
+            },
+            {
+                "name": "validateOrderAmount",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validates the total amount of an order"
+            }
+        ]
+    },
+    {
+        "name": "NotificationService",
+        "package": "com.gradlemedium207.orderprocessing.service",
+        "type": "service",
+        "description": "Service for sending order-related notifications to customers",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.Order", "com.gradlemedium207.common.util.EmailUtils"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "emailUtils",
+                "type": "EmailUtils",
+                "description": "Utility for sending emails"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendOrderConfirmation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Sends order confirmation notification to customer"
+            },
+            {
+                "name": "sendOrderStatusUpdate",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    },
+                    {
+                        "name": "previousStatus",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Sends order status update notification"
+            },
+            {
+                "name": "sendOrderCancellation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Sends order cancellation notification"
+            },
+            {
+                "name": "sendShippingNotification",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    },
+                    {
+                        "name": "trackingNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sends shipping notification with tracking information"
+            },
+            {
+                "name": "sendDeliveryNotification",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Sends delivery confirmation notification"
+            }
+        ]
+    },
+    {
+        "name": "OrderAnalyticsService",
+        "package": "com.gradlemedium207.orderprocessing.service",
+        "type": "service",
+        "description": "Service providing order analytics and reporting capabilities",
+        "dependencies": ["com.gradlemedium207.orderprocessing.repository.OrderRepository", "com.gradlemedium207.orderprocessing.dto.OrderAnalyticsDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderRepository",
+                "type": "OrderRepository",
+                "description": "Repository for order data access"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getOrderStatistics",
+                "returnType": "OrderAnalyticsDto",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Generates order statistics for given date range"
+            },
+            {
+                "name": "getOrdersByStatus",
+                "returnType": "Map<OrderStatus, Long>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Returns count of orders grouped by status"
+            },
+            {
+                "name": "getTotalRevenue",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Calculates total revenue for given date range"
+            },
+            {
+                "name": "getTopCustomers",
+                "returnType": "List<Long>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Returns top customers by order value"
+            },
+            {
+                "name": "getOrderTrends",
+                "returnType": "Map<LocalDate, Long>",
+                "parameters": [
+                    {
+                        "name": "days",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Returns order trends for the last specified days"
+            }
+        ]
+    },
+    {
+        "name": "OrderRepository",
+        "package": "com.gradlemedium207.orderprocessing.repository",
+        "type": "repository",
+        "description": "Repository interface for order data access operations",
+        "dependencies": ["com.gradlemedium207.orderprocessing.model.Order", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository<Order, Long>",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds all orders for a specific user"
+            },
+            {
+                "name": "findByOrderStatus",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Finds all orders with specific status"
+            },
+            {
+                "name": "findByOrderDateBetween",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Finds orders within date range"
+            },
+            {
+                "name": "countByOrderStatus",
+                "returnType": "Long",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Counts orders by status"
+            },
+            {
+                "name": "findTopByUserIdOrderByOrderDateDesc",
+                "returnType": "Order",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds the most recent order for a user"
+            }
+        ]
+    }
+]

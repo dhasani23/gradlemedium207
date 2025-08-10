@@ -1,0 +1,367 @@
+[
+    {
+        "name": "ValidEmail",
+        "package": "com.gradlemedium207.common.validation",
+        "type": "annotation",
+        "description": "Custom validation annotation for email address validation with configurable validation rules",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Default validation error message"
+            },
+            {
+                "name": "groups",
+                "type": "Class<?>[]",
+                "description": "Validation groups this constraint belongs to"
+            },
+            {
+                "name": "payload",
+                "type": "Class<? extends Payload>[]",
+                "description": "Payload type that can be attached to this constraint"
+            }
+        ],
+        "methods": [
+            {
+                "name": "message",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the validation error message"
+            },
+            {
+                "name": "groups",
+                "returnType": "Class<?>[]",
+                "parameters": [],
+                "description": "Returns the validation groups"
+            },
+            {
+                "name": "payload",
+                "returnType": "Class<? extends Payload>[]",
+                "parameters": [],
+                "description": "Returns the payload classes"
+            }
+        ]
+    },
+    {
+        "name": "EmailValidator",
+        "package": "com.gradlemedium207.common.validation",
+        "type": "validator",
+        "description": "Validator implementation for ValidEmail annotation that performs email format validation",
+        "dependencies": ["com.gradlemedium207.common.validation.ValidEmail"],
+        "implements": ["javax.validation.ConstraintValidator"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "initialize",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "constraintAnnotation",
+                        "type": "ValidEmail"
+                    }
+                ],
+                "description": "Initializes the validator with the constraint annotation"
+            },
+            {
+                "name": "isValid",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    },
+                    {
+                        "name": "context",
+                        "type": "ConstraintValidatorContext"
+                    }
+                ],
+                "description": "Validates the email address format"
+            }
+        ]
+    },
+    {
+        "name": "ValidPhoneNumber",
+        "package": "com.gradlemedium207.common.validation",
+        "type": "annotation",
+        "description": "Custom validation annotation for phone number validation with support for different formats and countries",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Default validation error message"
+            },
+            {
+                "name": "groups",
+                "type": "Class<?>[]",
+                "description": "Validation groups this constraint belongs to"
+            },
+            {
+                "name": "payload",
+                "type": "Class<? extends Payload>[]",
+                "description": "Payload type that can be attached to this constraint"
+            },
+            {
+                "name": "countryCode",
+                "type": "String",
+                "description": "Country code for phone number validation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "message",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the validation error message"
+            },
+            {
+                "name": "groups",
+                "returnType": "Class<?>[]",
+                "parameters": [],
+                "description": "Returns the validation groups"
+            },
+            {
+                "name": "payload",
+                "returnType": "Class<? extends Payload>[]",
+                "parameters": [],
+                "description": "Returns the payload classes"
+            },
+            {
+                "name": "countryCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the country code for validation"
+            }
+        ]
+    },
+    {
+        "name": "PhoneNumberValidator",
+        "package": "com.gradlemedium207.common.validation",
+        "type": "validator",
+        "description": "Validator implementation for ValidPhoneNumber annotation that performs phone number format validation",
+        "dependencies": ["com.gradlemedium207.common.validation.ValidPhoneNumber"],
+        "implements": ["javax.validation.ConstraintValidator"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "countryCode",
+                "type": "String",
+                "description": "Country code for phone number validation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "initialize",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "constraintAnnotation",
+                        "type": "ValidPhoneNumber"
+                    }
+                ],
+                "description": "Initializes the validator with the constraint annotation"
+            },
+            {
+                "name": "isValid",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    },
+                    {
+                        "name": "context",
+                        "type": "ConstraintValidatorContext"
+                    }
+                ],
+                "description": "Validates the phone number format"
+            }
+        ]
+    },
+    {
+        "name": "CommonConfig",
+        "package": "com.gradlemedium207.common.config",
+        "type": "configuration",
+        "description": "Common configuration class that provides beans and configuration for utilities, validation, and shared components",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "objectMapper",
+                "returnType": "ObjectMapper",
+                "parameters": [],
+                "description": "Creates and configures Jackson ObjectMapper bean for JSON processing"
+            },
+            {
+                "name": "validator",
+                "returnType": "Validator",
+                "parameters": [],
+                "description": "Creates and configures JSR-303 validator bean"
+            },
+            {
+                "name": "passwordEncoder",
+                "returnType": "PasswordEncoder",
+                "parameters": [],
+                "description": "Creates BCrypt password encoder bean"
+            },
+            {
+                "name": "taskExecutor",
+                "returnType": "TaskExecutor",
+                "parameters": [],
+                "description": "Creates thread pool task executor for async operations"
+            },
+            {
+                "name": "messageSource",
+                "returnType": "MessageSource",
+                "parameters": [],
+                "description": "Creates message source for internationalization"
+            }
+        ]
+    },
+    {
+        "name": "AuditingConfig",
+        "package": "com.gradlemedium207.common.config",
+        "type": "configuration",
+        "description": "Configuration class for JPA auditing that enables automatic creation and modification date tracking for entities",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "auditorProvider",
+                "returnType": "AuditorAware<String>",
+                "parameters": [],
+                "description": "Provides current auditor (user) for JPA auditing"
+            },
+            {
+                "name": "dateTimeProvider",
+                "returnType": "DateTimeProvider",
+                "parameters": [],
+                "description": "Provides current date time for JPA auditing"
+            }
+        ]
+    },
+    {
+        "name": "GlobalExceptionHandler",
+        "package": "com.gradlemedium207.common.exception",
+        "type": "controller",
+        "description": "Global exception handler that provides centralized exception handling across all REST endpoints with proper HTTP status codes and error responses",
+        "dependencies": [
+            "com.gradlemedium207.common.dto.ErrorResponse",
+            "com.gradlemedium207.common.exception.BaseException",
+            "com.gradlemedium207.common.exception.BusinessException",
+            "com.gradlemedium207.common.exception.ValidationException",
+            "com.gradlemedium207.common.exception.ResourceNotFoundException"
+        ],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "handleValidationException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "ValidationException"
+                    }
+                ],
+                "description": "Handles validation exceptions and returns appropriate error response"
+            },
+            {
+                "name": "handleBusinessException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "BusinessException"
+                    }
+                ],
+                "description": "Handles business logic exceptions and returns appropriate error response"
+            },
+            {
+                "name": "handleResourceNotFoundException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "ResourceNotFoundException"
+                    }
+                ],
+                "description": "Handles resource not found exceptions and returns 404 error response"
+            },
+            {
+                "name": "handleMethodArgumentNotValid",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "MethodArgumentNotValidException"
+                    }
+                ],
+                "description": "Handles method argument validation exceptions"
+            },
+            {
+                "name": "handleConstraintViolation",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "ConstraintViolationException"
+                    }
+                ],
+                "description": "Handles constraint violation exceptions"
+            },
+            {
+                "name": "handleGenericException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Handles generic exceptions and returns internal server error response"
+            },
+            {
+                "name": "buildErrorResponse",
+                "returnType": "ErrorResponse",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "path",
+                        "type": "String"
+                    }
+                ],
+                "description": "Builds standardized error response object"
+            },
+            {
+                "name": "extractFieldErrors",
+                "returnType": "Map<String, String>",
+                "parameters": [
+                    {
+                        "name": "bindingResult",
+                        "type": "BindingResult"
+                    }
+                ],
+                "description": "Extracts field validation errors from binding result"
+            }
+        ]
+    }
+]
